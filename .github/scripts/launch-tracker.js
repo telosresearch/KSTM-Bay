@@ -193,9 +193,10 @@ async function run({ github, context, core }) {
       }
       const body = mergeBody(issue.body, task);
       const curLabels = issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
-      const needs = body !== (issue.body || '') || issue.milestone?.number !== msByWeek[task.week] || labels.some((l) => !curLabels.includes(l));
+      const title = task.adopt ? issue.title : task.title;
+      const needs = title !== issue.title || body !== (issue.body || '') || issue.milestone?.number !== msByWeek[task.week] || labels.some((l) => !curLabels.includes(l));
       if (needs) {
-        const { data } = await github.rest.issues.update({ ...repo, issue_number: issue.number, body, milestone: msByWeek[task.week], labels: [...new Set([...curLabels, ...labels])] });
+        const { data } = await github.rest.issues.update({ ...repo, issue_number: issue.number, title, body, milestone: msByWeek[task.week], labels: [...new Set([...curLabels, ...labels])] });
         Object.assign(issue, data);
         core.info(`Linked #${issue.number} to ${task.id}`);
       }
