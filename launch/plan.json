@@ -1,0 +1,62 @@
+{
+  "launchDate": "2027-01-05",
+  "title": "KSTM Bay launch",
+  "timezone": "Asia/Kolkata",
+  "weeks": [
+    { "id": "W1", "title": "Week 1 · Dec 1–6 · Real data live", "due": "2026-12-06" },
+    { "id": "W2", "title": "Week 2 · Dec 7–13 · Marketplace complete", "due": "2026-12-13" },
+    { "id": "W3", "title": "Week 3 · Dec 14–20 · UX edits and community", "due": "2026-12-20" },
+    { "id": "W4", "title": "Week 4 · Dec 21–27 · Launch readiness", "due": "2026-12-27" },
+    { "id": "W5", "title": "Week 5 · Dec 28–Jan 5 · Test and launch", "due": "2027-01-05" }
+  ],
+  "tasks": [
+    { "id": "L01", "date": "2026-12-01", "week": "W1", "who": "you", "title": "Add Supabase keys in Vercel and redeploy", "done": "Live site no longer shows the Demo mode banner." },
+    { "id": "L02", "date": "2026-12-01", "week": "W1", "who": "you", "title": "Review and merge the bidding and 360 spin viewer pull requests", "done": "Pull requests 18 (bidding) and 21 (spin viewer) merged into main." },
+    { "id": "L03", "date": "2026-12-02", "week": "W1", "who": "you", "title": "Apply initial migration to Supabase", "adopt": true, "done": "Both files in supabase/migrations ran in the SQL Editor; 11 tables visible in Table Editor." },
+    { "id": "L04", "date": "2026-12-02", "week": "W1", "who": "you", "title": "Turn on Email and Google sign-in in Supabase", "done": "Email and Google providers enabled; the Vercel URL + /auth/callback is in Redirect URLs." },
+    { "id": "L05", "date": "2026-12-03", "week": "W1", "who": "claude", "title": "Save posted jobs to Supabase instead of the browser", "done": "A job posted on one phone shows up on another device." },
+    { "id": "L06", "date": "2026-12-04", "week": "W1", "who": "claude", "title": "Profile onboarding", "adopt": true, "done": "After first sign-in the user picks a username and city; header shows their name." },
+    { "id": "L07", "date": "2026-12-05", "week": "W1", "who": "claude", "title": "Save bids and renders to Supabase", "done": "Shop bids, render images and the owner's accept choice survive a page refresh on any device." },
+    { "id": "L08", "date": "2026-12-06", "week": "W1", "who": "you", "title": "Weekly check: try the live site end to end", "done": "Signed in, posted a job, placed a bid from a second account. Anything broken is filed as a new issue." },
+
+    { "id": "L09", "date": "2026-12-07", "week": "W2", "who": "claude", "title": "Create Storage bucket for build photos", "adopt": true, "done": "Photo buckets exist with rules so users only upload into their own folder." },
+    { "id": "L10", "date": "2026-12-08", "week": "W2", "who": "claude", "title": "Shop and creator onboarding", "adopt": true, "done": "A shop can sign up with portfolio photos; an admin can tick Verified." },
+    { "id": "L11", "date": "2026-12-09", "week": "W2", "who": "claude", "title": "Build showcase pages", "adopt": true, "done": "Builds list and build detail pages live, matching the approved showcase design." },
+    { "id": "L12", "date": "2026-12-10", "week": "W2", "who": "claude", "title": "Add a build with photo upload", "done": "A signed-in owner can publish their build with photos and specs." },
+    { "id": "L13", "date": "2026-12-11", "week": "W2", "who": "you", "title": "Write down the UX edits you want", "done": "Each UX change is a comment on this issue (or a screenshot with a note). Claude turns them into tasks." },
+    { "id": "L14", "date": "2026-12-12", "week": "W2", "who": "claude", "title": "Email the owner when a new bid arrives", "done": "Owner gets an email with the shop name, price and a link to the bid." },
+    { "id": "L15", "date": "2026-12-13", "week": "W2", "who": "you", "title": "Weekly check: marketplace on your phone", "done": "Full post-a-job to accept-a-bid run done on your phone. Problems filed as issues." },
+
+    { "id": "L16", "date": "2026-12-14", "week": "W3", "who": "claude", "title": "UX edits, batch 1", "done": "First half of the UX list from the wish-list issue is live." },
+    { "id": "L17", "date": "2026-12-15", "week": "W3", "who": "claude", "title": "AI mod advisor page", "adopt": true, "done": "/advisor gives mod ideas with INR prices and RTO notes." },
+    { "id": "L18", "date": "2026-12-15", "week": "W3", "who": "claude", "title": "Rate-limit AI requests per user", "adopt": true, "done": "Each user is capped per day so the Claude bill stays predictable." },
+    { "id": "L19", "date": "2026-12-16", "week": "W3", "who": "claude", "title": "UX edits, batch 2", "done": "Rest of the UX list is live." },
+    { "id": "L20", "date": "2026-12-17", "week": "W3", "who": "claude", "title": "Mobile pass on every page", "done": "Every page works at phone width with a mobile menu; no sideways scrolling." },
+    { "id": "L21", "date": "2026-12-18", "week": "W3", "who": "claude", "title": "Comments and likes on builds", "adopt": true, "done": "Signed-in users can comment on and like builds." },
+    { "id": "L22", "date": "2026-12-19", "week": "W3", "who": "claude", "title": "Show the 360 spin viewer on build pages", "done": "A build with a spin set shows the 360 viewer; others show the photo gallery." },
+    { "id": "L23", "date": "2026-12-20", "week": "W3", "who": "you", "title": "Weekly check: review UX changes", "done": "You are happy with the look, or new tweaks are filed as issues." },
+
+    { "id": "L24", "date": "2026-12-21", "week": "W4", "who": "you", "title": "Buy the domain and connect it to Vercel", "done": "kstmbay.in (or your pick) opens the site with https; Supabase redirect URL updated." },
+    { "id": "L25", "date": "2026-12-22", "week": "W4", "who": "claude", "title": "Terms, Privacy, community rules and contact pages", "done": "Pages live and linked in the footer; privacy page covers India's DPDP Act. You read and approve them." },
+    { "id": "L26", "date": "2026-12-23", "week": "W4", "who": "claude", "title": "Search and sharing: titles, preview images, sitemap, analytics", "done": "Links shared on WhatsApp/Instagram show a preview card; Vercel Analytics is on." },
+    { "id": "L27", "date": "2026-12-24", "week": "W4", "who": "claude", "title": "Report button and simple admin moderation", "done": "Anyone can report a job, bid or build; admin can hide it." },
+    { "id": "L28", "date": "2026-12-26", "week": "W4", "who": "claude", "title": "Speed and error pages", "done": "Fast on mobile data, friendly 404 and error pages, loading states everywhere." },
+    { "id": "L29", "date": "2026-12-27", "week": "W4", "who": "claude", "title": "Security check before launch", "done": "Database rules reviewed, secret keys only on the server, sign-up abuse limited." },
+
+    { "id": "L30", "date": "2026-12-28", "week": "W5", "who": "you", "title": "Invite 3 to 5 real shops and add 5 real builds", "done": "Real shops signed up and real builds visible, so the site is not empty on day one." },
+    { "id": "L31", "date": "2026-12-29", "week": "W5", "who": "you", "title": "Full test on Android and iPhone", "done": "Every flow tried on both; each problem filed as an issue." },
+    { "id": "L32", "date": "2026-12-30", "week": "W5", "who": "claude", "title": "Fix bugs from the phone test", "done": "All issues from the phone test are closed or moved after launch." },
+    { "id": "L33", "date": "2026-12-31", "week": "W5", "who": "you", "title": "Feature freeze: only bug fixes from here", "done": "No new features merged until launch." },
+    { "id": "L34", "date": "2027-01-02", "week": "W5", "who": "you", "title": "Soft launch to 20 friends and car groups", "done": "Link shared, feedback collected in one place." },
+    { "id": "L35", "date": "2027-01-03", "week": "W5", "who": "claude", "title": "Fix the top issues from soft launch", "done": "Anything that blocks posting, bidding or sign-in is fixed." },
+    { "id": "L36", "date": "2027-01-04", "week": "W5", "who": "you", "title": "Launch posts ready and database backup on", "done": "Instagram and WhatsApp posts drafted; Supabase backups checked." },
+    { "id": "L37", "date": "2027-01-05", "week": "W5", "who": "you", "title": "Launch day", "done": "Beta banner off, announcement posted, first-day errors watched." }
+  ],
+  "afterLaunch": [
+    "KSTM Pay escrow with Razorpay (needs Razorpay business KYC first)",
+    "Phone OTP sign-in (Indian SMS needs DLT registration, 1 to 2 weeks)",
+    "City chat rooms",
+    "Tamil, Malayalam, Kannada and Telugu",
+    "Ground AI suggestions in the parts catalog"
+  ]
+}
