@@ -36,7 +36,14 @@
       "week": "W1",
       "who": "you",
       "title": "Add Supabase keys in Vercel and redeploy",
-      "done": "Live site no longer shows the Demo mode banner."
+      "done": "Live site no longer shows the Demo mode banner.",
+      "steps": [
+        "Open [vercel.com](https://vercel.com) and sign in with GitHub. Open the **kstm-bay** project.",
+        "In another tab open [supabase.com/dashboard](https://supabase.com/dashboard), pick your project, then **Project Settings → API** (or **API Keys**).",
+        "In Vercel go to **Settings → Environment Variables** and add these, ticking Production, Preview and Development:\n   - `NEXT_PUBLIC_SUPABASE_URL` = the Project URL\n   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the anon / public key\n   - `SUPABASE_SERVICE_ROLE_KEY` = the service_role key (keep this secret, never share it in chat)\n   - `NEXT_PUBLIC_SITE_URL` = `https://kstm-bay.vercel.app`",
+        "Go to **Deployments**, click **⋯** on the newest one, choose **Redeploy**.",
+        "After about 2 minutes open the live site. The yellow \"Demo mode\" banner should be gone. Then close this issue."
+      ]
     },
     {
       "id": "L02",
@@ -44,7 +51,14 @@
       "week": "W1",
       "who": "you",
       "title": "Review and merge the bidding and 360 spin viewer pull requests",
-      "done": "Pull requests 18 (bidding) and 21 (spin viewer) merged into main."
+      "done": "Pull requests 18 (bidding) and 21 (spin viewer) merged into main.",
+      "steps": [
+        "Open the [pull requests list](../pulls).",
+        "Open **Add bidding with renders and quotes**. Click the Vercel **Preview** link in the comments and try comparing bids on your phone.",
+        "If it looks right, click **Merge pull request → Confirm**. If GitHub says there are conflicts, tell Claude \"fix the conflicts on the bidding PR\".",
+        "Do the same for **Add 360 spin viewer prototype**.",
+        "Close this issue when both are merged."
+      ]
     },
     {
       "id": "L38",
@@ -52,7 +66,15 @@
       "week": "W1",
       "who": "you",
       "title": "Start Razorpay business account and KYC",
-      "done": "Razorpay account created and KYC submitted (PAN, bank account, business proof such as GST or Udyam). Approval can take 1 to 3 weeks."
+      "done": "Razorpay account created and KYC submitted (PAN, bank account, business proof such as GST or Udyam). Approval can take 1 to 3 weeks.",
+      "steps": [
+        "**Why Razorpay needs this:** India's RBI rules make every payment company verify who it pays money out to (KYC). Your **bank account** is where customer payments land; your **PAN** is for tax reporting; the **business proof** shows a real business is selling. A sole proprietor is fine, you do not need a company.",
+        "Keep ready: PAN card, Aadhaar, a cancelled cheque or bank statement (current account preferred, savings works for proprietors), and GST certificate or Udyam registration (Udyam is free at udyamregistration.gov.in and takes about 10 minutes).",
+        "Sign up at [dashboard.razorpay.com/signup](https://dashboard.razorpay.com/signup) with your business email and phone.",
+        "Choose business type (Proprietorship, or Unregistered if you have no GST/Udyam yet), category **Services / Marketplace**, and enter the website `https://kstm-bay.vercel.app` (update to your domain later).",
+        "Upload the documents and finish video or Aadhaar e-KYC if asked. Test mode works straight away; live payments switch on after approval (usually a few days to 3 weeks).",
+        "If Razorpay asks for website policy pages, reply that they go live on Dec 7 (task on Dec 7 covers this). Close this issue once KYC is **submitted**."
+      ]
     },
     {
       "id": "L03",
@@ -61,7 +83,14 @@
       "who": "you",
       "title": "Apply initial migration to Supabase",
       "adopt": true,
-      "done": "Both files in supabase/migrations ran in the SQL Editor; 11 tables visible in Table Editor."
+      "done": "Both files in supabase/migrations ran in the SQL Editor; 11 tables visible in Table Editor.",
+      "steps": [
+        "Open [supabase.com/dashboard](https://supabase.com/dashboard) → your project → **SQL Editor → New query**.",
+        "Open [`supabase/migrations/0001_init.sql`](../blob/main/supabase/migrations/0001_init.sql) here on GitHub, click the **copy** icon, paste it into the editor and click **Run**. It should say \"Success. No rows returned\".",
+        "Do the same with [`0002_marketplace.sql`](../blob/main/supabase/migrations/0002_marketplace.sql).",
+        "Open **Table Editor**: you should see 11 tables (profiles, vehicles, builds, comments, build_likes, chat_rooms, chat_messages, mod_parts, shops, jobs, bids).",
+        "If you see an error, copy it to Claude in the project. Otherwise close this issue."
+      ]
     },
     {
       "id": "L04",
@@ -69,7 +98,13 @@
       "week": "W1",
       "who": "you",
       "title": "Turn on Email and Google sign-in in Supabase",
-      "done": "Email and Google providers enabled; the Vercel URL + /auth/callback is in Redirect URLs."
+      "done": "Email and Google providers enabled; the Vercel URL + /auth/callback is in Redirect URLs.",
+      "steps": [
+        "Supabase dashboard → **Authentication → Sign In / Providers**. Make sure **Email** is on.",
+        "Go to **Authentication → URL Configuration**. Set **Site URL** to `https://kstm-bay.vercel.app` and add `https://kstm-bay.vercel.app/auth/callback` and `http://localhost:3000/auth/callback` under **Redirect URLs**.",
+        "Leave Google for tomorrow's task (it needs keys from Google first).",
+        "Test: open the live site, click Sign in, enter your email, and click the link that arrives. Close this issue when you are signed in."
+      ]
     },
     {
       "id": "L39",
@@ -77,7 +112,14 @@
       "week": "W1",
       "who": "you",
       "title": "Register as a sender on an Indian SMS DLT portal",
-      "done": "DLT registration submitted on Jio, Airtel or Vodafone DLT as the business (Principal Entity). You get a PE ID once approved."
+      "done": "DLT registration submitted on Jio, Airtel or Vodafone DLT as the business (Principal Entity). You get a PE ID once approved.",
+      "steps": [
+        "**Why:** TRAI rules say every business that sends SMS in India (including login OTPs) must register on a DLT portal first. Without it, telecoms block the messages.",
+        "Pick one portal (registration on one covers all networks): Jio [trueconnect.jio.com](https://trueconnect.jio.com), Airtel [dltconnect.airtel.in](https://dltconnect.airtel.in) or Vodafone Idea [vilpower.in](https://www.vilpower.in). Jio is usually the quickest.",
+        "Register as **Enterprise / Principal Entity**. You need PAN, business proof (GST or Udyam), an authorisation letter (template on the portal) and a one-time fee (around ₹5,000 to ₹6,000 on most portals).",
+        "Approval takes 2 to 7 working days and you get a **PE ID** (Entity ID). Write it down.",
+        "Close this issue once you have **submitted**. The next step is on Dec 8."
+      ]
     },
     {
       "id": "L05",
@@ -85,7 +127,29 @@
       "week": "W1",
       "who": "claude",
       "title": "Save posted jobs to Supabase instead of the browser",
-      "done": "A job posted on one phone shows up on another device."
+      "done": "A job posted on one phone shows up on another device.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: a job posted on one phone shows up on another device.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
+    },
+    {
+      "id": "L45",
+      "date": "2026-12-03",
+      "week": "W1",
+      "who": "you",
+      "title": "Create the Google sign-in keys",
+      "done": "Google sign-in button on the live site works with your own Google account.",
+      "steps": [
+        "Open [console.cloud.google.com](https://console.cloud.google.com), sign in, and create a project called **KSTM Bay**.",
+        "Go to **APIs & Services → OAuth consent screen**. Choose **External**, app name \"KSTM Bay\", your support email, and save. Click **Publish app** so anyone can sign in.",
+        "Go to **Credentials → Create credentials → OAuth client ID → Web application**.",
+        "Under **Authorised redirect URIs** paste the callback URL shown in Supabase at **Authentication → Providers → Google** (it looks like `https://xxxx.supabase.co/auth/v1/callback`).",
+        "Copy the **Client ID** and **Client secret** into that Google provider in Supabase, switch it on, save.",
+        "Test \"Continue with Google\" on the live site, then close this issue."
+      ]
     },
     {
       "id": "L06",
@@ -94,7 +158,13 @@
       "who": "claude",
       "title": "Profile onboarding",
       "adopt": true,
-      "done": "After first sign-in the user picks a username and city; header shows their name."
+      "done": "After first sign-in the user picks a username and city; header shows their name.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: after first sign-in the user picks a username and city; header shows their name.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L07",
@@ -102,7 +172,13 @@
       "week": "W1",
       "who": "claude",
       "title": "Save bids and renders to Supabase",
-      "done": "Shop bids, render images and the owner's accept choice survive a page refresh on any device."
+      "done": "Shop bids, render images and the owner's accept choice survive a page refresh on any device.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: shop bids, render images and the owner's accept choice survive a page refresh on any device.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L08",
@@ -110,7 +186,13 @@
       "week": "W1",
       "who": "you",
       "title": "Weekly check: try the live site end to end",
-      "done": "Signed in, posted a job, placed a bid from a second account. Anything broken is filed as a new issue."
+      "done": "Signed in, posted a job, placed a bid from a second account. Anything broken is filed as a new issue.",
+      "steps": [
+        "Use two accounts: sign in on your phone, and in a private window on your laptop with a second email.",
+        "Phone: post a job with photos. Laptop: find it and place a bid as a shop.",
+        "Phone: check the bid shows up, then accept it.",
+        "For anything broken or confusing, click **New issue** on GitHub, add a screenshot, and say what happened. Then close this issue."
+      ]
     },
     {
       "id": "L09",
@@ -119,7 +201,13 @@
       "who": "claude",
       "title": "Create Storage bucket for build photos",
       "adopt": true,
-      "done": "Photo buckets exist with rules so users only upload into their own folder."
+      "done": "Photo buckets exist with rules so users only upload into their own folder.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: photo buckets exist with rules so users only upload into their own folder.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L25",
@@ -127,7 +215,13 @@
       "week": "W2",
       "who": "claude",
       "title": "Terms, Privacy, refund policy and contact pages",
-      "done": "Terms, Privacy (India DPDP Act), refund and cancellation, and contact pages live and linked in the footer. Razorpay checks for these before approving KYC. You read and approve them."
+      "done": "Terms, Privacy (India DPDP Act), refund and cancellation, and contact pages live and linked in the footer. Razorpay checks for these before approving KYC. You read and approve them.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: terms, Privacy (India DPDP Act), refund and cancellation, and contact pages live and linked in the footer. Razorpay checks for these before approving KYC. You read and approve them.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L10",
@@ -136,7 +230,13 @@
       "who": "claude",
       "title": "Shop and creator onboarding",
       "adopt": true,
-      "done": "A shop can sign up with portfolio photos; an admin can tick Verified."
+      "done": "A shop can sign up with portfolio photos; an admin can tick Verified.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: a shop can sign up with portfolio photos; an admin can tick Verified.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L40",
@@ -144,7 +244,14 @@
       "week": "W2",
       "who": "you",
       "title": "Get the SMS sender name and OTP template approved",
-      "done": "6-letter sender header (for example KSTMBY) and the OTP message template approved on DLT; MSG91 account created and linked to the DLT IDs."
+      "done": "6-letter sender header (for example KSTMBY) and the OTP message template approved on DLT; MSG91 account created and linked to the DLT IDs.",
+      "steps": [
+        "Log in to your DLT portal. Under **Headers**, register a 6-letter sender name such as `KSTMBY` as a **Transactional / Service Implicit** header.",
+        "Under **Content templates**, add an OTP template, type **Service Implicit**, for example:\n   `{#var#} is your KSTM Bay login code. It expires in 10 minutes. Do not share it with anyone. - KSTMBY`",
+        "Approval takes 1 to 3 days. Note the **Header ID** and **Template ID**.",
+        "Sign up at [msg91.com](https://msg91.com), open **DLT settings**, and enter your PE ID, sender header and template ID.",
+        "Share the MSG91 auth key with Claude by adding it in Vercel as `MSG91_AUTH_KEY` (never paste keys in chat). Close this issue."
+      ]
     },
     {
       "id": "L11",
@@ -153,7 +260,28 @@
       "who": "claude",
       "title": "Build showcase pages",
       "adopt": true,
-      "done": "Builds list and build detail pages live, matching the approved showcase design."
+      "done": "Builds list and build detail pages live, matching the approved showcase design.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: builds list and build detail pages live, matching the approved showcase design.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
+    },
+    {
+      "id": "L24",
+      "date": "2026-12-09",
+      "week": "W2",
+      "who": "you",
+      "title": "Buy the domain and connect it to Vercel",
+      "done": "kstmbay.in (or your pick) opens the site with https; Supabase redirect URL updated.",
+      "steps": [
+        "Choose a name and check it at a registrar such as GoDaddy, Hostinger or Namecheap. `.in` names are about ₹500 to ₹900 a year; `.com` about ₹1,000.",
+        "Buy it (no extras like hosting or email needed).",
+        "In Vercel: project → **Settings → Domains → Add**, type your domain. Vercel shows 1 or 2 DNS records.",
+        "At your registrar open **DNS settings** and add exactly those records. Wait 10 minutes to a few hours.",
+        "When Vercel shows a green tick, tell Claude the domain so it can update `NEXT_PUBLIC_SITE_URL`, Supabase redirect URLs and Google sign-in. Close this issue."
+      ]
     },
     {
       "id": "L12",
@@ -161,7 +289,13 @@
       "week": "W2",
       "who": "claude",
       "title": "Add a build with photo upload",
-      "done": "A signed-in owner can publish their build with photos and specs."
+      "done": "A signed-in owner can publish their build with photos and specs.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: a signed-in owner can publish their build with photos and specs.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L41",
@@ -169,7 +303,14 @@
       "week": "W2",
       "who": "you",
       "title": "Ask Razorpay to turn on Route for marketplace payouts",
-      "done": "Route (split and hold payments for shops) requested from the Razorpay dashboard or support; test-mode keys shared with Claude via Vercel settings."
+      "done": "Route (split and hold payments for shops) requested from the Razorpay dashboard or support; test-mode keys shared with Claude via Vercel settings.",
+      "steps": [
+        "**What Route is:** a Razorpay feature that lets you take the owner's payment, hold it, and pay the shop later. That is how KSTM Pay escrow works.",
+        "In the Razorpay dashboard open **Route** (under Payments / Products). If it says \"Request access\", click it and describe: \"Marketplace for car modification. Customer pays when accepting a shop's quote; we hold the amount and release it to the shop when the customer approves the work.\"",
+        "Go to **Account & Settings → API Keys → Generate test key**.",
+        "In Vercel add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (test keys) under Environment Variables.",
+        "Close this issue when Route is requested and the test keys are in Vercel."
+      ]
     },
     {
       "id": "L13",
@@ -177,7 +318,27 @@
       "week": "W2",
       "who": "you",
       "title": "Write down the UX edits you want",
-      "done": "Each UX change is a comment on this issue (or a screenshot with a note). Claude turns them into tasks."
+      "done": "Each UX change is a comment on this issue (or a screenshot with a note). Claude turns them into tasks.",
+      "steps": [
+        "Open the live site on your phone and laptop.",
+        "For each thing you want changed, add a **comment on this issue** with a screenshot and one line, for example \"Make the Post a job button bigger\" or \"Hero text is too long\".",
+        "One change per comment, as many as you like.",
+        "Close this issue when the list is done. Claude splits it into the two UX batches on Dec 14 and 16."
+      ]
+    },
+    {
+      "id": "L46",
+      "date": "2026-12-11",
+      "week": "W2",
+      "who": "claude",
+      "title": "Send sign-in emails from your own domain",
+      "done": "Magic-link and notification emails come from an address on your domain, with no hourly cap.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: magic-link and notification emails come from an address on your domain, with no hourly cap.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L14",
@@ -185,7 +346,13 @@
       "week": "W2",
       "who": "claude",
       "title": "Email the owner when a new bid arrives",
-      "done": "Owner gets an email with the shop name, price and a link to the bid."
+      "done": "Owner gets an email with the shop name, price and a link to the bid.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: owner gets an email with the shop name, price and a link to the bid.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L15",
@@ -193,7 +360,12 @@
       "week": "W2",
       "who": "you",
       "title": "Weekly check: marketplace on your phone",
-      "done": "Full post-a-job to accept-a-bid run done on your phone. Problems filed as issues."
+      "done": "Full post-a-job to accept-a-bid run done on your phone. Problems filed as issues.",
+      "steps": [
+        "On your phone only: post a job, place a bid from a shop account, accept it, and open a build page.",
+        "File anything broken as a **New issue** with a screenshot.",
+        "Close this issue."
+      ]
     },
     {
       "id": "L16",
@@ -201,7 +373,13 @@
       "week": "W3",
       "who": "claude",
       "title": "UX edits, batch 1",
-      "done": "First half of the UX list from the wish-list issue is live."
+      "done": "First half of the UX list from the wish-list issue is live.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: first half of the UX list from the wish-list issue is live.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L17",
@@ -210,7 +388,13 @@
       "who": "claude",
       "title": "AI mod advisor page",
       "adopt": true,
-      "done": "/advisor gives mod ideas with INR prices and RTO notes."
+      "done": "/advisor gives mod ideas with INR prices and RTO notes.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: /advisor gives mod ideas with INR prices and RTO notes.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L18",
@@ -219,7 +403,13 @@
       "who": "claude",
       "title": "Rate-limit AI requests per user",
       "adopt": true,
-      "done": "Each user is capped per day so the Claude bill stays predictable."
+      "done": "Each user is capped per day so the Claude bill stays predictable.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: each user is capped per day so the Claude bill stays predictable.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L19",
@@ -227,7 +417,13 @@
       "week": "W3",
       "who": "claude",
       "title": "UX edits, batch 2",
-      "done": "Rest of the UX list is live."
+      "done": "Rest of the UX list is live.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: rest of the UX list is live.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L20",
@@ -235,7 +431,13 @@
       "week": "W3",
       "who": "claude",
       "title": "Mobile pass on every page",
-      "done": "Every page works at phone width with a mobile menu; no sideways scrolling."
+      "done": "Every page works at phone width with a mobile menu; no sideways scrolling.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: every page works at phone width with a mobile menu; no sideways scrolling.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L21",
@@ -244,7 +446,13 @@
       "who": "claude",
       "title": "Comments and likes on builds",
       "adopt": true,
-      "done": "Signed-in users can comment on and like builds."
+      "done": "Signed-in users can comment on and like builds.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: signed-in users can comment on and like builds.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L22",
@@ -252,7 +460,13 @@
       "week": "W3",
       "who": "claude",
       "title": "Show the 360 spin viewer on build pages",
-      "done": "A build with a spin set shows the 360 viewer; others show the photo gallery."
+      "done": "A build with a spin set shows the 360 viewer; others show the photo gallery.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: a build with a spin set shows the 360 viewer; others show the photo gallery.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L42",
@@ -260,7 +474,13 @@
       "week": "W3",
       "who": "claude",
       "title": "Phone OTP sign-in, switched off until DLT is approved",
-      "done": "Phone OTP works with MSG91 behind a feature switch that is off by default; turning it on is one Vercel setting."
+      "done": "Phone OTP works with MSG91 behind a feature switch that is off by default; turning it on is one Vercel setting.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: phone OTP works with MSG91 behind a feature switch that is off by default; turning it on is one Vercel setting.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L23",
@@ -268,15 +488,26 @@
       "week": "W3",
       "who": "you",
       "title": "Weekly check: review UX changes",
-      "done": "You are happy with the look, or new tweaks are filed as issues."
+      "done": "You are happy with the look, or new tweaks are filed as issues.",
+      "steps": [
+        "Open every page on your phone and laptop.",
+        "Comment here with anything still off, or say \"all good\".",
+        "Close this issue."
+      ]
     },
     {
-      "id": "L24",
+      "id": "L47",
       "date": "2026-12-21",
       "week": "W4",
       "who": "you",
-      "title": "Buy the domain and connect it to Vercel",
-      "done": "kstmbay.in (or your pick) opens the site with https; Supabase redirect URL updated."
+      "title": "Business email, social handles and Google Search Console",
+      "done": "hello@ your domain works, Instagram and WhatsApp Business handles reserved, site added to Google Search Console.",
+      "steps": [
+        "Business email: Zoho Mail has a free plan for one domain ([zoho.com/mail](https://www.zoho.com/mail/)). Create `hello@yourdomain` and follow its DNS steps (same place as the domain task).",
+        "Reserve **@kstmbay** (or close) on Instagram and set up **WhatsApp Business** on a separate number if you can.",
+        "Go to [search.google.com/search-console](https://search.google.com/search-console), add your domain, and verify it with the DNS record it gives you.",
+        "Tell Claude the handles so they go in the site footer. Close this issue."
+      ]
     },
     {
       "id": "L43",
@@ -284,7 +515,13 @@
       "week": "W4",
       "who": "claude",
       "title": "KSTM Pay escrow in Razorpay test mode, switched off",
-      "done": "Owner pays on accepting a bid, money is held, and released to the shop on approval, all in test mode behind a feature switch that is off by default."
+      "done": "Owner pays on accepting a bid, money is held, and released to the shop on approval, all in test mode behind a feature switch that is off by default.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: owner pays on accepting a bid, money is held, and released to the shop on approval, all in test mode behind a feature switch that is off by default.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L26",
@@ -292,7 +529,27 @@
       "week": "W4",
       "who": "claude",
       "title": "Search and sharing: titles, preview images, sitemap, analytics",
-      "done": "Links shared on WhatsApp/Instagram show a preview card; Vercel Analytics is on."
+      "done": "Links shared on WhatsApp/Instagram show a preview card; Vercel Analytics is on.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: links shared on WhatsApp/Instagram show a preview card; Vercel Analytics is on.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
+    },
+    {
+      "id": "L48",
+      "date": "2026-12-23",
+      "week": "W4",
+      "who": "claude",
+      "title": "Error alerts and uptime check",
+      "done": "You get an email when the site throws errors or goes down.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: you get an email when the site throws errors or goes down.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L27",
@@ -300,7 +557,13 @@
       "week": "W4",
       "who": "claude",
       "title": "Report button and simple admin moderation",
-      "done": "Anyone can report a job, bid or build; admin can hide it."
+      "done": "Anyone can report a job, bid or build; admin can hide it.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: anyone can report a job, bid or build; admin can hide it.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L28",
@@ -308,7 +571,28 @@
       "week": "W4",
       "who": "claude",
       "title": "Speed and error pages",
-      "done": "Fast on mobile data, friendly 404 and error pages, loading states everywhere."
+      "done": "Fast on mobile data, friendly 404 and error pages, loading states everywhere.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: fast on mobile data, friendly 404 and error pages, loading states everywhere.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
+    },
+    {
+      "id": "L49",
+      "date": "2026-12-26",
+      "week": "W4",
+      "who": "you",
+      "title": "Move hosting to paid plans and set spending limits",
+      "done": "Vercel Pro and Supabase Pro active, and a monthly spend limit set on the Claude API.",
+      "steps": [
+        "**Why:** Vercel's free plan is for non-commercial use only, and a free Supabase project pauses after a week of no visits and has no daily backups.",
+        "Vercel: **Settings → Billing → Upgrade to Pro** (about $20 a month).",
+        "Supabase: **Organization → Billing → Pro** (about $25 a month, includes daily backups).",
+        "Claude API: at [console.anthropic.com](https://console.anthropic.com) → **Limits**, set a monthly spend limit, for example $20.",
+        "Close this issue."
+      ]
     },
     {
       "id": "L29",
@@ -316,7 +600,13 @@
       "week": "W4",
       "who": "claude",
       "title": "Security check before launch",
-      "done": "Database rules reviewed, secret keys only on the server, sign-up abuse limited."
+      "done": "Database rules reviewed, secret keys only on the server, sign-up abuse limited.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: database rules reviewed, secret keys only on the server, sign-up abuse limited.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L30",
@@ -324,7 +614,14 @@
       "week": "W5",
       "who": "you",
       "title": "Invite 3 to 5 real shops and add 5 real builds",
-      "done": "Real shops signed up and real builds visible, so the site is not empty on day one."
+      "done": "Real shops signed up and real builds visible, so the site is not empty on day one.",
+      "steps": [
+        "Make a list of 10 shops and detailers you know in Chennai, Bengaluru, Kochi and Hyderabad. Aim for 3 to 5 to sign up.",
+        "Send them the sign-up link for shops (Claude will give you a WhatsApp message you can copy).",
+        "Help them add 2 or 3 portfolio photos each, then mark them **Verified** on the admin page.",
+        "Post 5 real builds (yours, friends') with good photos.",
+        "Close this issue."
+      ]
     },
     {
       "id": "L44",
@@ -332,7 +629,12 @@
       "week": "W5",
       "who": "you",
       "title": "Check Razorpay and DLT approval status",
-      "done": "You know whether payments and phone login can be switched on at launch or a little after. Launch goes ahead either way."
+      "done": "You know whether payments and phone login can be switched on at launch or a little after. Launch goes ahead either way.",
+      "steps": [
+        "Razorpay: dashboard banner shows \"Activated\" or what is pending. Reply to any document request.",
+        "DLT: check that the header and template are **Approved**.",
+        "Tell Claude what is approved. Anything approved gets switched on; anything still pending waits until after launch. Close this issue."
+      ]
     },
     {
       "id": "L31",
@@ -340,7 +642,13 @@
       "week": "W5",
       "who": "you",
       "title": "Full test on Android and iPhone",
-      "done": "Every flow tried on both; each problem filed as an issue."
+      "done": "Every flow tried on both; each problem filed as an issue.",
+      "steps": [
+        "Test on one Android phone (Chrome) and one iPhone (Safari). Borrow one if needed.",
+        "On each: sign up, edit profile, post a job, bid from a shop account, accept, browse builds, comment, use the AI advisor.",
+        "File each problem as a **New issue** with a screenshot and the phone model.",
+        "Close this issue."
+      ]
     },
     {
       "id": "L32",
@@ -348,7 +656,13 @@
       "week": "W5",
       "who": "claude",
       "title": "Fix bugs from the phone test",
-      "done": "All issues from the phone test are closed or moved after launch."
+      "done": "All issues from the phone test are closed or moved after launch.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: all issues from the phone test are closed or moved after launch.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L33",
@@ -356,7 +670,12 @@
       "week": "W5",
       "who": "you",
       "title": "Feature freeze: only bug fixes from here",
-      "done": "No new features merged until launch."
+      "done": "No new features merged until launch.",
+      "steps": [
+        "From today only merge pull requests that fix bugs.",
+        "New ideas: add them as issues and add the label **after-launch**.",
+        "Close this issue."
+      ]
     },
     {
       "id": "L34",
@@ -364,7 +683,13 @@
       "week": "W5",
       "who": "you",
       "title": "Soft launch to 20 friends and car groups",
-      "done": "Link shared, feedback collected in one place."
+      "done": "Link shared, feedback collected in one place.",
+      "steps": [
+        "Share the site link with about 20 friends and 2 or 3 car WhatsApp groups. Say it's a beta.",
+        "Ask them to try posting a job or a build, and to reply with anything confusing.",
+        "Collect replies as comments on this issue.",
+        "Close this issue by the evening."
+      ]
     },
     {
       "id": "L35",
@@ -372,7 +697,13 @@
       "week": "W5",
       "who": "claude",
       "title": "Fix the top issues from soft launch",
-      "done": "Anything that blocks posting, bidding or sign-in is fixed."
+      "done": "Anything that blocks posting, bidding or sign-in is fixed.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: anything that blocks posting, bidding or sign-in is fixed.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
     },
     {
       "id": "L36",
@@ -380,7 +711,12 @@
       "week": "W5",
       "who": "you",
       "title": "Launch posts ready and database backup on",
-      "done": "Instagram and WhatsApp posts drafted; Supabase backups checked."
+      "done": "Instagram and WhatsApp posts drafted; Supabase backups checked.",
+      "steps": [
+        "Ask Claude for the launch post text and images for Instagram and WhatsApp. Edit them to sound like you.",
+        "Supabase: **Database → Backups**. Check there is a backup from today.",
+        "Close this issue."
+      ]
     },
     {
       "id": "L37",
@@ -388,7 +724,13 @@
       "week": "W5",
       "who": "you",
       "title": "Launch day",
-      "done": "Beta banner off, announcement posted, first-day errors watched."
+      "done": "Beta banner off, announcement posted, first-day errors watched.",
+      "steps": [
+        "Morning: tell Claude \"remove the beta banner\" and merge it.",
+        "Post the launch on Instagram and in your WhatsApp groups.",
+        "Watch your email for error alerts during the day and forward anything odd to Claude.",
+        "Close this issue and celebrate 🎉"
+      ]
     }
   ],
   "afterLaunch": [
