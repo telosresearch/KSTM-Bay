@@ -2,6 +2,7 @@ import { Logo } from "@/components/ui/Logo";
 import { HomeHeader, Hero } from "@/features/home/Hero";
 import { BuildOfTheMonth, Designers, FeaturedBuild, FinalCta, HowItWorks, Marquee, Shops, Stats } from "@/features/home/Sections";
 import { PHOTOS } from "@/features/home/photos";
+import { RolePicker } from "@/features/explainers/RolePicker";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <HomeHeader />
       <main>
         <Hero />
+        <RolePicker />
         <Marquee />
         <Stats />
         <HowItWorks />

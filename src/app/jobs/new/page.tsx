@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SiteHeader } from "@/components/ui/SiteHeader";
+import { ExplainerStrip } from "@/features/explainers/ExplainerVideo";
 import { DemoBanner } from "@/features/marketplace/DemoBanner";
 import { createJob, makeTitle } from "@/features/marketplace/jobs-repo";
 import {
@@ -121,6 +122,11 @@ export default function PostJobPage() {
       <main className="mx-auto mt-10 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-widest text-a2">Post a job</p>
         <h1 className="disp mt-2 text-4xl sm:text-5xl">Get <span className="grad-text">competing</span> mods.</h1>
+        {step === 0 && (
+          <div className="mt-6">
+            <ExplainerStrip role="owner" />
+          </div>
+        )}
 
         <ol className="mt-8 grid grid-cols-4 gap-2" aria-label="Steps">
           {STEPS.map((s, i) => (
