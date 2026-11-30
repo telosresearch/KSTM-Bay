@@ -542,6 +542,20 @@
       ]
     },
     {
+      "id": "L54",
+      "date": "2026-12-21",
+      "week": "W4",
+      "who": "claude",
+      "title": "Explainer video spots on the homepage, Post a job and shop sign-up pages",
+      "done": "Each role has a 60-second video spot: the homepage hero has \"I'm a car owner / I'm a shop / I'm a freelancer\" buttons that play the right video, and the Post a job and shop sign-up pages show their own video. Until a video link is added, the spot shows a poster image and nothing breaks.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude adds a small vertical video player (YouTube Shorts link, so hosting is free) to the homepage hero, `/jobs/new` and the shop sign-up page. The links live in one settings file, so swapping a video later is a one-line change.",
+        "Open the Vercel **Preview** link on your phone. Tap each \"I'm a…\" button and check the poster and layout look right.",
+        "Happy? Tell Claude \"merge it\". The real videos get added in the next task."
+      ]
+    },
+    {
       "id": "L43",
       "date": "2026-12-22",
       "week": "W4",
@@ -674,6 +688,21 @@
       ]
     },
     {
+      "id": "L55",
+      "date": "2026-12-27",
+      "week": "W4",
+      "who": "you",
+      "title": "Record the 3 explainer videos: car owners, shops, freelancers",
+      "done": "Three vertical videos of 60 seconds or less are uploaded to YouTube as Shorts (unlisted is fine), and their links are added to the site.",
+      "steps": [
+        "Open the video scripts in the marketing plan (KSTM Bay project, \"Plan KSTM Bay marketing and field agents\" thread).",
+        "Record on your phone, held upright, in good daylight. Screen-record the app parts on the phone itself. Record the English version first; Malayalam, Tamil, Kannada and Telugu can come after launch.",
+        "Edit in CapCut (free): trim to under 60 seconds, add the burned-in captions, add the KSTM Bay end card.",
+        "Upload each one to YouTube as a Short. Paste the 3 links in the KSTM Bay project and say \"add the explainer video links\". It is a content change, so it is fine after the feature freeze.",
+        "Keep the files: the same videos go out on Instagram Reels and WhatsApp in the launch posts (task \"Launch posts ready\"). Then close this issue."
+      ]
+    },
+    {
       "id": "L30",
       "date": "2026-12-28",
       "week": "W5",
@@ -802,6 +831,9 @@
     "Switch on KSTM Pay and phone OTP once Razorpay and DLT approvals land (one setting each)",
     "City chat rooms",
     "Tamil, Malayalam, Kannada and Telugu",
-    "Ground AI suggestions in the parts catalog"
+    "Ground AI suggestions in the parts catalog",
+    "KSTM Scouts field-agent referral codes: each agent gets a code and a QR, shops they sign are tagged to them, and a simple agent dashboard shows signed, verified and active shops plus earnings",
+    "KSTM Scouts pilot: 3 to 5 agents in Kochi, Bangalore and Chennai (see the marketing plan)",
+    "Explainer videos in Malayalam, Tamil, Kannada and Telugu"
   ]
 }
