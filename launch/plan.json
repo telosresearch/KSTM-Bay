@@ -214,12 +214,14 @@
       "date": "2026-12-07",
       "week": "W2",
       "who": "claude",
-      "title": "Terms, Privacy, refund policy and contact pages",
-      "done": "Terms, Privacy (India DPDP Act), refund and cancellation, and contact pages live and linked in the footer. Razorpay checks for these before approving KYC. You read and approve them.",
+      "title": "Legal pages for India: Terms, Privacy, Refunds, Grievance Officer, cookies",
+      "done": "Terms, Privacy, Refund and Cancellation, Contact and Grievance Officer pages are live and linked in the footer, sign-up asks for consent, and a cookie notice shows on first visit. Razorpay checks for these before approving KYC.",
       "steps": [
         "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
         "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
-        "Open the preview link on your phone and check: terms, Privacy (India DPDP Act), refund and cancellation, and contact pages live and linked in the footer. Razorpay checks for these before approving KYC. You read and approve them.",
+        "What Claude drafts (in plain English, based on Indian law):\n   - **Terms of Use**: KSTM Bay is a marketplace (an \"intermediary\" under the IT Act) that connects owners and shops; the shop, not KSTM Bay, does the work and is responsible for it; mods must follow RTO / Motor Vehicles Act rules; banned content; how disputes are handled (report → KSTM Bay reviews within 7 days → refund or release decision); governing law and courts (your city).\n   - **Privacy Policy** under the Digital Personal Data Protection Act 2023: what data is collected and why, consent, how to withdraw consent, how to ask for your data or have it deleted, who it is shared with (Supabase, Vercel, Razorpay, MSG91, Anthropic), how long it is kept.\n   - **Grievance Officer** (required by the IT Rules 2021): your name, email and a promise to acknowledge complaints within 24 hours and resolve them within 15 days.\n   - **Refund and Cancellation**: what happens if a job is cancelled before or after a bid is accepted.\n   - **Cookie notice**: the site only uses essential sign-in cookies and privacy-friendly analytics.",
+        "You give Claude: the business name as on your PAN/Udyam, a contact address, a support email, and who the Grievance Officer is (usually you).",
+        "Open the preview link on your phone and check: every page is linked in the footer, sign-up has an \"I agree\" tick box, and the cookie notice appears once.",
         "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
       ]
     },
@@ -281,6 +283,21 @@
         "In Vercel: project → **Settings → Domains → Add**, type your domain. Vercel shows 1 or 2 DNS records.",
         "At your registrar open **DNS settings** and add exactly those records. Wait 10 minutes to a few hours.",
         "When Vercel shows a green tick, tell Claude the domain so it can update `NEXT_PUBLIC_SITE_URL`, Supabase redirect URLs and Google sign-in. Close this issue."
+      ]
+    },
+    {
+      "id": "L50",
+      "date": "2026-12-09",
+      "week": "W2",
+      "who": "claude",
+      "title": "Roles and access rules: owner, shop, admin",
+      "done": "The database knows who is an owner, a verified shop or an admin, and each page and action checks it. Only shops can bid; only admins can verify shops or hide posts.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "You tell Claude which email(s) should be admins.",
+        "Open the preview link on your phone and check: signed in as a normal user you cannot see the admin page or place a bid; as a shop you can.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
       ]
     },
     {
@@ -455,6 +472,21 @@
       ]
     },
     {
+      "id": "L51",
+      "date": "2026-12-18",
+      "week": "W3",
+      "who": "you",
+      "title": "Lawyer review of the legal pages",
+      "done": "A lawyer has read Terms, Privacy, Refunds and the payment terms, and their changes are made. Must be done before payments go live; recommended before Jan 5.",
+      "steps": [
+        "**Why:** Claude's drafts follow Indian law closely, but a lawyer should sign off on anything that involves holding customers' money. This is a one-time cost, often ₹5,000 to ₹15,000 for a startup review.",
+        "Find a lawyer: ask your CA, or search LawRato, Vakil Search or a local startup/IT law firm. Ask for \"website terms, privacy policy (DPDP Act) and marketplace escrow terms review\".",
+        "Send them the links to the Terms, Privacy, Refund and Payment Terms pages (or ask Claude for a PDF of all of them).",
+        "Paste their changes as a comment on this issue. Claude applies them.",
+        "Close this issue when the updated pages are live."
+      ]
+    },
+    {
       "id": "L22",
       "date": "2026-12-19",
       "week": "W3",
@@ -519,7 +551,25 @@
       "steps": [
         "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
         "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
-        "Open the preview link on your phone and check: owner pays on accepting a bid, money is held, and released to the shop on approval, all in test mode behind a feature switch that is off by default.",
+        "Card and UPI details stay inside Razorpay's checkout window, so the site never handles card numbers (no PCI compliance work for you).",
+        "The payment switch stays off at launch. It is switched on only after Razorpay approval, the lawyer review, and the payment terms page are done.",
+        "Open the preview link on your phone and check: paying with a Razorpay test card holds the money and approval releases it.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
+    },
+    {
+      "id": "L52",
+      "date": "2026-12-22",
+      "week": "W4",
+      "who": "claude",
+      "title": "Payment and escrow terms (draft, published when payments go live)",
+      "done": "A KSTM Pay terms page explains when money is charged, held, released to the shop, refunded, and the fees, ready to switch on with payments.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "What it covers: the owner pays when accepting a bid; Razorpay holds the money; it is released to the shop when the owner approves the finished work, or automatically after a set number of days; refunds if the shop cancels; how disputes are decided; KSTM Bay fees.",
+        "Card and UPI details are entered on Razorpay's own secure checkout, so KSTM Bay never sees or stores them. That keeps the site out of PCI card-security rules; Razorpay handles that.",
+        "Open the preview link on your phone and check: the page reads clearly and matches how you want escrow to work.",
         "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
       ]
     },
@@ -566,6 +616,20 @@
       ]
     },
     {
+      "id": "L53",
+      "date": "2026-12-24",
+      "week": "W4",
+      "who": "claude",
+      "title": "Download my data and delete my account",
+      "done": "From their profile, a user can download their data and delete their account, as the DPDP Act requires. Deletion requests are also listed for admins.",
+      "steps": [
+        "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
+        "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
+        "Open the preview link on your phone and check: the buttons are in profile settings and deleting a test account removes its jobs and photos.",
+        "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
+      ]
+    },
+    {
       "id": "L28",
       "date": "2026-12-26",
       "week": "W4",
@@ -599,12 +663,13 @@
       "date": "2026-12-27",
       "week": "W4",
       "who": "claude",
-      "title": "Security check before launch",
-      "done": "Database rules reviewed, secret keys only on the server, sign-up abuse limited.",
+      "title": "Security review before launch",
+      "done": "Every database table has access rules, roles are checked on the server, secret keys never reach the browser, and a written security checklist is attached to the pull request.",
       "steps": [
         "Nothing to do until the day. On the day, say in the KSTM Bay project: \"Start launch task #<number>\" (the number is in this issue's title bar).",
         "Claude builds it and opens a pull request. Vercel adds a **Preview** link to it after about 2 minutes.",
-        "Open the preview link on your phone and check: database rules reviewed, secret keys only on the server, sign-up abuse limited.",
+        "What Claude checks: Row Level Security rules on all tables (a user can only change their own rows; only the owner sees private job details; only admins can verify shops or hide posts); the service_role key and API keys are server-only; sign-up, bid and AI requests are rate-limited; uploads only accept images up to a size limit; security headers are set; dependencies have no known vulnerabilities (npm audit).",
+        "Open the preview link on your phone and check: you cannot open another user's draft job or edit someone else's bid (Claude gives you 3 quick tests to try).",
         "Happy? Tell Claude \"merge it\". Not happy? Say what to change. The issue closes by itself when it merges."
       ]
     },
