@@ -42,19 +42,36 @@ function daysBetween(a, b) {
   return Math.round((new Date(`${b}T12:00:00Z`) - new Date(`${a}T12:00:00Z`)) / 86400000);
 }
 
+const BEGIN = '<!-- launch:begin -->';
+
 function taskBody(task) {
+  const steps = (task.steps || []).map((st, i) => `${i + 1}. ${st}`);
   return [
+    BEGIN,
     `**Planned for:** ${fmtDay(task.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`,
     `**Who:** ${WHO[task.who]}`,
     '',
     `**Done when:** ${task.done}`,
     '',
+    ...(steps.length ? ['### How to do it', ...steps, ''] : []),
     task.who === 'claude'
       ? '_Closes on its own when the pull request that says `Closes #<this number>` is merged._'
       : '_When you have done this, click **Close issue** below. The launch list updates by itself._',
     '',
     marker(task.id),
   ].join('\n');
+}
+
+// Replaces the plan-managed part of an issue body, keeping anything written above it.
+function mergeBody(current, task) {
+  const cur = current || '';
+  const m = cur.match(MARKER_RE);
+  if (!m) return `${cur ? `${cur}\n\n---\n` : ''}${taskBody(task)}`;
+  let start = cur.indexOf(BEGIN);
+  if (start < 0) start = cur.indexOf('**Planned for:**'); // bodies from the first version
+  if (start < 0) start = m.index;
+  const end = m.index + m[0].length;
+  return cur.slice(0, start) + taskBody(task) + cur.slice(end);
 }
 
 // Pure function: builds the tracker issue body. Exported for local testing.
@@ -174,10 +191,9 @@ async function run({ github, context, core }) {
         core.info(`Created #${data.number} ${task.title}`);
         continue;
       }
-      const hasMarker = MARKER_RE.test(issue.body || '');
-      const body = hasMarker ? issue.body : `${issue.body ? `${issue.body}\n\n---\n` : ''}${taskBody(task)}`;
+      const body = mergeBody(issue.body, task);
       const curLabels = issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
-      const needs = !hasMarker || issue.milestone?.number !== msByWeek[task.week] || labels.some((l) => !curLabels.includes(l));
+      const needs = body !== (issue.body || '') || issue.milestone?.number !== msByWeek[task.week] || labels.some((l) => !curLabels.includes(l));
       if (needs) {
         const { data } = await github.rest.issues.update({ ...repo, issue_number: issue.number, body, milestone: msByWeek[task.week], labels: [...new Set([...curLabels, ...labels])] });
         Object.assign(issue, data);
@@ -213,3 +229,4 @@ async function run({ github, context, core }) {
 module.exports = run;
 module.exports.renderTracker = renderTracker;
 module.exports.todayIn = todayIn;
+module.exports.mergeBody = mergeBody;
