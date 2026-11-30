@@ -392,6 +392,9 @@ export function Designers() {
             Pick open jobs, render the owner&apos;s actual vehicle with the mods they asked for, and earn reward credits
             every time a customer likes your work. Top designers in each territory get featured.
           </p>
+          <a href="#watch-freelancer" className="mt-4 inline-block text-sm font-semibold text-white/70 underline decoration-white/25 underline-offset-4 transition hover:text-white">
+            ▶ Watch the 60-second freelancer video
+          </a>
           <ul className="mt-8 grid gap-3 text-white/80 sm:grid-cols-2">
             {["+40 credits per customer like", "Bonus when a shop builds your render", "Portfolio that ranks by city", "Monthly leaderboard per territory"].map((t, i) => (
               <Reveal key={t} delay={0.1 + i * 0.06} y={12}>
@@ -487,6 +490,9 @@ export function Shops() {
             <Link href="/login" className="mt-8 inline-block rounded-xl bg-gradient-to-r from-a1 to-a2 px-6 py-3.5 font-semibold text-bg transition hover:brightness-110">
               List your shop →
             </Link>
+            <a href="#watch-shop" className="ml-4 inline-block text-sm font-semibold text-white/70 underline decoration-white/25 underline-offset-4 transition hover:text-white">
+              ▶ Watch the 60-second shop video
+            </a>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {PERKS.map((p, i) => (

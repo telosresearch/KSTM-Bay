@@ -219,6 +219,28 @@ export function Hero() {
               See builds
             </a>
           </motion.div>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 1.2 }}
+            className="mt-6 flex flex-wrap items-center gap-2 text-sm"
+          >
+            <span className="mr-1 text-white/55">▶ Watch in 60 sec:</span>
+            {[
+              ["#watch-owner", "I'm a car owner"],
+              ["#watch-shop", "I'm a shop"],
+              ["#watch-freelancer", "I'm a freelancer"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-white/80 backdrop-blur transition hover:border-a2/60 hover:text-white"
+              >
+                {label}
+              </a>
+            ))}
+          </motion.div>
         </div>
 
         <motion.div
