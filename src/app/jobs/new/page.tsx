@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { Suspense, useEffect, useState } from "react";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { ExplainerStrip } from "@/features/explainers/ExplainerVideo";
@@ -17,6 +18,7 @@ import {
 } from "@/features/marketplace/options";
 import { shrinkPhoto } from "@/features/marketplace/photos";
 import { JobDraft } from "@/features/marketplace/types";
+import { PostStage } from "@/features/marketplace/PostStage";
 import { VEHICLE_COPY, VEHICLE_KINDS, toVehicleKind, type VehicleKind } from "@/features/marketplace/vehicles";
 
 type Form = {
@@ -65,6 +67,9 @@ function PostJobForm() {
   const vehicle: VehicleKind = toVehicleKind(params.get("vehicle"));
   const type = params.get("type");
   const copy = VEHICLE_COPY[vehicle];
+  const reduce = !!useReducedMotion();
+  const rise = (delay: number) =>
+    reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const, delay } };
   const steps = STEPS.map((s, i) => (i === 0 ? { ...s, title: copy.stepTitle } : s));
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -141,7 +146,8 @@ function PostJobForm() {
       <SiteHeader />
       <DemoBanner />
       <main className="mx-auto mt-10 max-w-2xl">
-        <nav aria-label="Vehicle" className="mb-6 flex flex-wrap gap-1.5">
+        <PostStage kind={vehicle} step={step} />
+        <motion.nav {...rise(0.05)} aria-label="Vehicle" className="mb-6 flex flex-wrap gap-1.5">
           {VEHICLE_KINDS.map((k) => (
             <Link
               key={k}
@@ -154,16 +160,16 @@ function PostJobForm() {
               {VEHICLE_COPY[k].tab}
             </Link>
           ))}
-        </nav>
-        <p className="font-mono text-xs uppercase tracking-widest text-a2">
+        </motion.nav>
+        <motion.p key={`${vehicle}-eyebrow`} {...rise(0.15)} className="font-mono text-xs uppercase tracking-widest text-a2">
           {copy.eyebrow}
           {type && <span className="ml-2 rounded-full border border-line px-2 py-0.5 normal-case tracking-normal text-mut">{type}</span>}
-        </p>
-        <h1 className="disp mt-2 text-4xl sm:text-5xl">
+        </motion.p>
+        <motion.h1 key={`${vehicle}-title`} {...rise(0.25)} className="disp mt-2 text-4xl sm:text-5xl">
           {copy.heading[0]}
           <span className="grad-text">{copy.heading[1]}</span>
           {copy.heading[2]}
-        </h1>
+        </motion.h1>
         {step === 0 && (
           <div className="mt-6">
             <ExplainerStrip role="owner" />

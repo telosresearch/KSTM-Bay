@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- pre-cut hero layers are small static webp files */
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -16,6 +17,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EASE } from "./motion";
 import { CATEGORIES, type Bid, type Category } from "./categories";
+import { VehicleDrive } from "./VehicleDrive";
 
 const N = CATEGORIES.length;
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
@@ -259,6 +261,43 @@ function QuoteCard({ cat }: { cat: Category }) {
   );
 }
 
+/**
+ * Played when someone taps "Post my …": a dark circle opens from the button, the chosen
+ * vehicle drives in with its wheels turning, and the post page for that category opens.
+ */
+function LaunchOverlay({ cat, x, y }: { cat: Category; x: number; y: number }) {
+  return (
+    <motion.div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050507]"
+      initial={{ clipPath: `circle(0px at ${x}px ${y}px)` }}
+      animate={{ clipPath: `circle(150vmax at ${x}px ${y}px)` }}
+      transition={{ duration: 0.75, ease: EASE }}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_60%)]" />
+      <div className={cat.tall ? "w-[min(70vw,460px)]" : "w-[min(86vw,720px)]"}>
+        <VehicleDrive cat={cat} from={1.1} duration={1.05} delay={0.2} />
+      </div>
+      <motion.div
+        className="mt-6 h-px w-[min(80vw,640px)] origin-center bg-gradient-to-r from-transparent via-a1 to-transparent"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
+      />
+      <motion.p
+        className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.3em] text-white/70"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: EASE, delay: 0.45 }}
+      >
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-a1 shadow-[0_0_10px_var(--a1)]" />
+        Opening your {cat.noun} post
+      </motion.p>
+    </motion.div>
+  );
+}
+
 function FinishedCard({ cat }: { cat: Category }) {
   return (
     <div className="w-[290px] rounded-2xl border border-white/10 bg-[#0f0f14]/80 p-4 backdrop-blur-xl">
@@ -314,9 +353,32 @@ export function CategoryHero() {
 
   const cat = CATEGORIES[active];
 
+  // "Post my …" plays a short launch animation, then opens that category's post page.
+  const router = useRouter();
+  const [launch, setLaunch] = useState<{ cat: Category; x: number; y: number } | null>(null);
+  const launchTimer = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    router.prefetch("/jobs/new");
+    // Coming back with the browser's back button must not leave the overlay up.
+    const reset = (e: PageTransitionEvent) => e.persisted && setLaunch(null);
+    window.addEventListener("pageshow", reset);
+    return () => {
+      window.removeEventListener("pageshow", reset);
+      window.clearTimeout(launchTimer.current);
+    };
+  }, [router]);
+  const onPost = (e: React.MouseEvent<HTMLAnchorElement>, c: Category) => {
+    if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const r = e.currentTarget.getBoundingClientRect();
+    setLaunch({ cat: c, x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    window.clearTimeout(launchTimer.current);
+    launchTimer.current = window.setTimeout(() => router.push(`/jobs/new?vehicle=${c.key}`), 1150);
+  };
+
   return (
     <section ref={ref} id="top" aria-label="Choose your vehicle" className="relative" style={{ height: `${N * 100 + 40}svh` }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:94vw] [--veh-tall:62vw] sm:[--veh:80vw] sm:[--veh-tall:50vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(31vw,500px)]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:94vw] [--veh-tall:80vw] sm:[--veh:80vw] sm:[--veh-tall:60vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(36vw,580px)]">
         {/* Light and floor */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-20%] h-[90%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.09),transparent_60%)]" />
@@ -492,6 +554,7 @@ export function CategoryHero() {
                   >
                     <Link
                       href={`/jobs/new?vehicle=${cat.key}`}
+                      onClick={(e) => onPost(e, cat)}
                       className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-a1 to-a2 px-6 py-3 text-sm font-semibold text-bg shadow-[0_12px_40px_-10px_rgba(255,80,40,.8)] sm:text-base"
                     >
                       <span className="relative z-10">Post my {cat.noun}, it&apos;s free</span>
@@ -521,6 +584,7 @@ export function CategoryHero() {
           </div>
         </div>
       </div>
+      <AnimatePresence>{launch && <LaunchOverlay key={launch.cat.key} cat={launch.cat} x={launch.x} y={launch.y} />}</AnimatePresence>
     </section>
   );
 }

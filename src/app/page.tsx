@@ -42,10 +42,16 @@ export default function Home() {
             ))}{" "}
             Hero vehicles:{" "}
             {HERO_PHOTO_CREDITS.map((p, i, all) => (
-              <span key={p.page}>
-                <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:text-white/70">
-                  {p.label}, {p.credit}
-                </a>{" "}
+              <span key={p.label}>
+                {p.page ? (
+                  <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:text-white/70">
+                    {p.label}, {p.credit}
+                  </a>
+                ) : (
+                  <>
+                    {p.label}, {p.credit}
+                  </>
+                )}{" "}
                 ({p.license}){i < all.length - 1 ? ", " : "."}
               </span>
             ))}
