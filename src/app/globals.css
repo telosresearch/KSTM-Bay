@@ -23,6 +23,7 @@
   --color-cy: var(--cy);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-outfit);
 }
 
 body {
