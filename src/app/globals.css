@@ -73,3 +73,19 @@ html { scroll-behavior: smooth; }
   .animate-marquee, .animate-marquee-rev { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Homepage hero: a soft light sweep across a vehicle when it comes to rest */
+.hero-sweep {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.05) 55%, transparent 62%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: hero-sweep 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s both;
+}
+@keyframes hero-sweep {
+  from { background-position: 130% 0; }
+  to { background-position: -40% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sweep { animation: none; opacity: 0; }
+}

@@ -48,8 +48,21 @@ function useViewport() {
   return vw;
 }
 
+/** One wheel disc. It rolls exactly as far as the vehicle travels: angle = distance / tyre radius. */
+function Wheel({ w, o, radiusPx, travelPx, reduce }: { w: Category["wheels"][number]; o: MotionValue<number>; radiusPx: number; travelPx: number; reduce: boolean }) {
+  const rotate = useTransform(o, (v) => (reduce ? 0 : ((-v * travelPx) / Math.max(radiusPx, 1)) * (180 / Math.PI)));
+  return (
+    <div
+      className="absolute aspect-square"
+      style={{ left: `${w.x}%`, top: `${w.y}%`, width: `${w.d}%`, transform: `translate(-50%, -50%) scaleY(${w.k})` }}
+    >
+      <motion.img src={w.src} alt="" draggable={false} className="block h-full w-full select-none" style={{ rotate }} />
+    </div>
+  );
+}
+
 /** One vehicle on the stage: drives in from the right, rests, drives out to the left. */
-function Vehicle({ cat, index, pos, vw, reduce, active }: { cat: Category; index: number; pos: MotionValue<number>; vw: number; reduce: boolean; active: boolean }) {
+function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Category; index: number; pos: MotionValue<number>; vw: number; reduce: boolean; active: boolean; settled: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [boxW, setBoxW] = useState(800);
   useEffect(() => {
@@ -61,46 +74,52 @@ function Vehicle({ cat, index, pos, vw, reduce, active }: { cat: Category; index
   }, []);
 
   const mobile = vw < 768;
+  const travelPx = TRAVEL * vw;
   const o = useTransform(pos, (t) => t - index);
-  const x = useTransform(o, (v) => (reduce ? 0 : -v * TRAVEL * vw));
+  const x = useTransform(o, (v) => (reduce ? 0 : -v * travelPx));
   const scale = useTransform(o, (v) => (reduce ? 1 : 1 - 0.2 * Math.min(Math.abs(v), 1.5)));
-  const rotateY = useTransform(o, (v) => (reduce ? 0 : clamp(v, -1, 1) * -18));
+  const rotateY = useTransform(o, (v) => (reduce ? 0 : clamp(v, -1, 1) * -16));
   const opacity = useTransform(o, (v) => clamp(1 - Math.abs(v) * (reduce ? 2 : 1.35)));
   const filter = useTransform(o, (v) => {
     const a = Math.abs(v);
     if (reduce || mobile || a < 0.02) return "none";
-    return `blur(${(a * 9).toFixed(1)}px) brightness(${(1 - a * 0.5).toFixed(2)})`;
+    return `blur(${(a * 8).toFixed(1)}px) brightness(${(1 - a * 0.5).toFixed(2)})`;
   });
-  // Wheels roll exactly as far as the vehicle travels: angle = distance / radius.
-  const spin = cat.wheels.map((w) => {
-    const r = ((w.d / 100) * boxW * cat.tyre) / 2;
-    return (v: number) => (reduce ? 0 : ((-v * TRAVEL * vw) / Math.max(r, 1)) * (180 / Math.PI));
-  });
-  const rot0 = useTransform(o, spin[0]);
-  const rot1 = useTransform(o, spin[1] ?? spin[0]);
-  const rots = [rot0, rot1];
   const visibility = useTransform(o, (v) => (Math.abs(v) > 1.2 ? "hidden" : "visible"));
+  const g = cat.img.ground;
+  const mask = `url(${cat.img.src})`;
 
   return (
-    <div className="absolute bottom-0 left-1/2 -translate-x-1/2" style={{ width: `calc(var(--veh) * ${cat.scale})` }} aria-hidden={!active}>
-    <motion.div className="relative will-change-transform" style={{ x, scale, rotateY, opacity, filter, visibility, transformOrigin: "50% 100%" }}>
-      {/* floor shadow */}
-      <div className="pointer-events-none absolute inset-x-[4%] -bottom-[3%] h-[14%] rounded-[50%] bg-black/90 blur-xl" />
-      <div ref={box} className="relative" style={{ aspectRatio: `${cat.img.w} / ${cat.img.h}`, transform: `translateY(${((1 - cat.img.ground) * 100).toFixed(2)}%)` }}>
-        <img src={cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
-        {cat.wheels.map((w, i) => (
-          <motion.img
-            key={w.src}
-            src={w.src}
+    <div className="absolute bottom-0 left-1/2 -translate-x-1/2" style={{ width: `calc(var(${cat.tall ? "--veh-tall" : "--veh"}) * ${cat.scale})` }} aria-hidden={!active}>
+      <motion.div className="relative will-change-transform" style={{ x, scale, rotateY, opacity, filter, visibility, transformOrigin: "50% 100%" }}>
+        {/* contact shadow */}
+        <div className="pointer-events-none absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-black blur-xl" />
+        <div ref={box} className="relative" style={{ aspectRatio: `${cat.img.w} / ${cat.img.h}`, transform: `translateY(${((1 - g) * 100).toFixed(2)}%)` }}>
+          {/* floor reflection */}
+          <img
+            src={cat.img.src}
             alt=""
+            aria-hidden
             draggable={false}
-            className="absolute select-none will-change-transform"
-            style={{ left: `${w.x}%`, top: `${w.y}%`, width: `${w.d}%`, x: "-50%", y: "-50%", rotate: rots[i] }}
+            className="pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[0.16] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)]"
+            style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
           />
-        ))}
-        {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
-      </div>
-    </motion.div>
+          <img src={cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
+          {cat.wheels.map((w) => (
+            <Wheel key={w.src} w={w} o={o} radiusPx={((w.d / 100) * boxW * cat.tyre) / 2} travelPx={travelPx} reduce={reduce} />
+          ))}
+          {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
+          {/* light sweep across the body each time this vehicle comes to rest */}
+          {!reduce && active && settled && (
+            <div
+              key={`${cat.key}-sweep`}
+              aria-hidden
+              className="hero-sweep pointer-events-none absolute inset-0"
+              style={{ maskImage: mask, WebkitMaskImage: mask, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}
+            />
+          )}
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -251,7 +270,7 @@ export function CategoryHero() {
 
   return (
     <section ref={ref} id="top" aria-label="Choose your vehicle" className="relative" style={{ height: `${N * 100 + 40}svh` }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:94vw] sm:[--veh:70vw] lg:[--veh:min(52vw,840px)]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:100vw] [--veh-tall:78vw] sm:[--veh:80vw] sm:[--veh-tall:60vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(38vw,620px)]">
         {/* Light and floor */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-20%] h-[90%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.09),transparent_60%)]" />
@@ -310,12 +329,12 @@ export function CategoryHero() {
         {/* Stage */}
         <div className="pointer-events-none absolute inset-x-0 bottom-[41%] top-[38%] [perspective:1400px] lg:bottom-[21%] lg:top-[36%]">
           {CATEGORIES.map((c, i) => (
-            <Vehicle key={c.key} cat={c} index={i} pos={pos} vw={vw} reduce={reduce} active={active === i} />
+            <Vehicle key={c.key} cat={c} index={i} pos={pos} vw={vw} reduce={reduce} active={active === i} settled={settled} />
           ))}
         </div>
 
         {/* Scroll hint */}
-        <motion.div style={{ opacity: hintOpacity }} className="pointer-events-none absolute right-6 top-[55%] hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 lg:flex">
+        <motion.div style={{ opacity: hintOpacity }} className="pointer-events-none absolute bottom-[36.5%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/55 lg:bottom-[16.5%]">
           Scroll to switch
           <motion.span animate={reduce ? undefined : { x: [0, 8, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} className="text-lg text-a1">
             →
