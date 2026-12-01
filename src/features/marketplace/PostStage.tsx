@@ -15,7 +15,7 @@ const HOTSPOTS: Record<VehicleKind, { x: number; y: number; label: string; up?: 
   ],
   bike: [
     { x: 30, y: 30, label: "Fairings & paint", up: true },
-    { x: 66, y: 62, label: "Exhaust" },
+    { x: 48, y: 58, label: "Engine & frame" },
     { x: 15, y: 75, label: "Wheels" },
   ],
   truck: [

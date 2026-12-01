@@ -16,8 +16,8 @@
  *
  * Photo sources (credited in the footer):
  * - Car: Unsplash photo-1485291571150-772bcfc10da5 (Unsplash Licence), black studio grade, mirrored.
- * - Bike: Honda CBR1000RR Fireblade studio photo supplied by the KSTM Bay team (licence to confirm), mirrored.
- * - Truck: Pexels 8865029 (Pexels Licence), Freightliner tractor repainted dark green with KSTM Bay livery, mirrored.
+ * - Bike: Honda CBR1000RR SP left-side photo supplied by the KSTM Bay team (licence to confirm), regraded red and black, side stand removed and levelled.
+ * - Truck: Pexels 8865029 (Pexels Licence), Freightliner tractor repainted dark green, black wheels, cleaned chassis, mirrored.
  */
 
 export type CategoryKey = "car" | "bike" | "truck";
@@ -74,13 +74,13 @@ export const CATEGORIES: Category[] = [
     label: "Bikes",
     noun: "bike",
     word: "BIKES",
-    img: { src: "/hero/bike.webp", w: 1200, h: 712, ground: 0.983, occ: "/hero/bike-occ.webp" },
-    scale: 1,
+    img: { src: "/hero/bike.webp", w: 1200, h: 647, ground: 0.9859, occ: "/hero/bike-occ.webp" },
+    scale: 1.12,
     tall: true,
-    tyre: 1.13,
+    tyre: 1,
     wheels: [
-      { src: "/hero/bike-wheel0.webp", x: 84.9647, y: 69.8988, d: 25.8333, k: 1 },
-      { src: "/hero/bike-wheel1.webp", x: 15.0353, y: 75.0009, d: 25.8333, k: 1 },
+      { src: "/hero/bike-wheel0.webp", x: 15.3497, y: 72.5489, d: 28.1667, k: 1 },
+      { src: "/hero/bike-wheel1.webp", x: 81.1998, y: 72.0244, d: 28.6667, k: 1 },
     ],
     blurb: "Sport, naked, cruisers, classics and scooters.",
     filters: ["Sport", "Cruiser & classic", "Scooter"],
@@ -121,6 +121,6 @@ export const CATEGORIES: Category[] = [
 
 export const HERO_PHOTO_CREDITS = [
   { label: "Car photo", credit: "Unsplash", license: "Unsplash Licence", page: "https://images.unsplash.com/photo-1485291571150-772bcfc10da5" },
-  { label: "Bike photo", credit: "Honda CBR1000RR studio shot, supplied by the KSTM Bay team", license: "licence to confirm", page: "" },
+  { label: "Bike photo", credit: "Honda CBR1000RR SP side view, supplied by the KSTM Bay team", license: "licence to confirm", page: "" },
   { label: "Truck photo", credit: "Pexels", license: "Pexels Licence", page: "https://www.pexels.com/photo/side-view-of-a-blue-truck-8865029/" },
 ];
