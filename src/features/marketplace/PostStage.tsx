@@ -1,13 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { CATEGORIES, type Category } from "@/features/home/categories";
 import { EASE } from "@/features/home/motion";
 import { VehicleDrive } from "@/features/home/VehicleDrive";
 import type { VehicleKind } from "./vehicles";
-
-const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 /** Parts called out on each vehicle, as % of its picture (vehicles face left). */
 const HOTSPOTS: Record<VehicleKind, { x: number; y: number; label: string; up?: boolean }[]> = {
@@ -81,47 +78,51 @@ function Hotspots({ kind, delay }: { kind: VehicleKind; delay: number }) {
   );
 }
 
-/** Bids for this category landing one after another, on a loop. */
-function LiveBids({ cat }: { cat: Category }) {
-  const reduce = useReducedMotion();
-  const [shown, setShown] = useState(reduce ? cat.bids.length : 0);
-  useEffect(() => {
-    if (reduce) return;
-    setShown(0);
-    const t = setInterval(() => setShown((n) => (n >= cat.bids.length + 2 ? 0 : n + 1)), 1500);
-    return () => clearInterval(t);
-  }, [reduce, cat]);
-  const visible = cat.bids.slice(0, Math.min(shown, cat.bids.length));
-  const best = visible.length ? Math.min(...visible.map((b) => b.price)) : null;
-  return (
-    <ul className="mt-3 flex min-h-[132px] flex-col gap-1.5">
-      <AnimatePresence initial={false}>
-        {visible.map((b) => (
-          <motion.li
-            key={b.shop}
-            layout
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, transition: { duration: 0.2 } }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 ${b.price === best ? "border-a2/50 bg-a2/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
-          >
-            <span className="min-w-0">
-              <span className="block truncate text-[12px] font-semibold">{b.shop}</span>
-              <span className="block text-[10px] text-white/45">★ {b.rating} · {b.days} days</span>
-            </span>
-            <span className="pl-2 text-[12px] font-bold tabular-nums">{inr(b.price)}</span>
-          </motion.li>
-        ))}
-      </AnimatePresence>
-    </ul>
-  );
-}
+/** Guide costs and times per category, shown beside the form so buyers set a realistic budget. */
+const GUIDE: Record<VehicleKind, { job: string; cost: string; time: string }[]> = {
+  car: [
+    { job: "Full colour wrap", cost: "₹45k – ₹1.2L", time: "5–7 days" },
+    { job: "Full-body PPF", cost: "₹80k – ₹2L", time: "4–6 days" },
+    { job: "Alloys & tyres", cost: "₹40k – ₹1.5L", time: "1–2 days" },
+    { job: "Stage-1 tune", cost: "₹25k – ₹60k", time: "1 day" },
+  ],
+  bike: [
+    { job: "Fairing repaint", cost: "₹25k – ₹80k", time: "7–14 days" },
+    { job: "Slip-on exhaust", cost: "₹20k – ₹90k", time: "1 day" },
+    { job: "Rearsets & clip-ons", cost: "₹8k – ₹40k", time: "1–2 days" },
+    { job: "Full wrap", cost: "₹12k – ₹35k", time: "2–3 days" },
+  ],
+  truck: [
+    { job: "Cab livery, per unit", cost: "₹35k – ₹80k", time: "3–5 days" },
+    { job: "Door logos & decals", cost: "₹6k – ₹20k", time: "1 day" },
+    { job: "Chrome & deck plates", cost: "₹10k – ₹30k", time: "1–2 days" },
+    { job: "Light bar & beacons", cost: "₹8k – ₹25k", time: "1 day" },
+  ],
+};
+
+/** What to check so the build stays road legal and the warranty stays intact. */
+const ROAD_LEGAL: Record<VehicleKind, string[]> = {
+  car: [
+    "A full colour change must be updated on your RC at the RTO.",
+    "Keep window tint off the glass; only factory-tinted glass is allowed.",
+    "Ask the shop which mods could affect your warranty or insurance.",
+  ],
+  bike: [
+    "Loud aftermarket exhausts can be fined. Ask for a road-legal option.",
+    "A full colour change must be updated on your RC at the RTO.",
+    "Keep the number plate, mirrors and indicators in place.",
+  ],
+  truck: [
+    "Keep the registration number and permit markings clear of the livery.",
+    "Reflective tape and rear markings must stay visible.",
+    "Ask for a batch invoice with GST for the whole fleet.",
+  ],
+};
 
 /**
  * The art around the Post a job form: on wide screens the chosen vehicle drives into the
- * left rail and parks with its parts called out, and the right rail shows live quotes and a
- * tip for the current step. On smaller screens the vehicle drives into a strip above the form.
+ * left rail and parks with its parts called out, and the right rail shows guide costs, a tip
+ * for the current step and road-legal pointers. On smaller screens the vehicle drives into a strip above the form.
  */
 export function PostStage({ kind, step }: { kind: VehicleKind; step: number }) {
   const cat = categoryFor(kind);
@@ -187,7 +188,7 @@ export function PostStage({ kind, step }: { kind: VehicleKind; step: number }) {
         </div>
       </aside>
 
-      {/* Wide screens: right rail with live quotes and a tip for this step */}
+      {/* Wide screens: right rail with guide costs, a tip for this step and road-legal pointers */}
       <aside aria-hidden className="pointer-events-none fixed top-40 hidden min-[1400px]:block" style={{ left: "calc(50% + 23rem)", width: "min(300px, calc(50vw - 25rem))" }}>
         <AnimatePresence mode="wait">
           <motion.div
@@ -199,18 +200,19 @@ export function PostStage({ kind, step }: { kind: VehicleKind; step: number }) {
             className="flex flex-col gap-3"
           >
             <div className="rounded-2xl border border-white/10 bg-[#0f0f14]/80 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl">
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Live · {cat.job.city}</p>
-                <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-cy">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cy opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cy" />
-                  </span>
-                  Quoting
-                </span>
-              </div>
-              <p className="mt-2 text-sm font-semibold">{cat.job.title}</p>
-              <LiveBids cat={cat} />
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Typical cost & time · {cat.noun}s</p>
+              <ul className="mt-3 flex flex-col divide-y divide-white/[0.06]">
+                {GUIDE[kind].map((g) => (
+                  <li key={g.job} className="flex items-baseline justify-between gap-3 py-1.5">
+                    <span className="min-w-0 truncate text-[12px] font-semibold">{g.job}</span>
+                    <span className="shrink-0 text-right">
+                      <span className="block text-[12px] font-bold tabular-nums">{g.cost}</span>
+                      <span className="block text-[10px] text-white/45">{g.time}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[10px] leading-snug text-white/35">Guide ranges. Your final price comes from the shops&apos; quotes.</p>
             </div>
             <AnimatePresence mode="wait">
               <motion.div
@@ -226,13 +228,15 @@ export function PostStage({ kind, step }: { kind: VehicleKind; step: number }) {
               </motion.div>
             </AnimatePresence>
             <div className="hidden rounded-2xl border border-white/10 bg-[#0f0f14]/80 p-4 backdrop-blur-xl [@media(min-height:800px)]:block">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Just finished</p>
-              <p className="mt-1.5 text-sm font-semibold">{cat.finished.title}</p>
-              <p className="text-xs text-white/50">{cat.finished.mods}</p>
-              <p className="mt-1.5 flex justify-between text-xs">
-                <span className="text-white/55">★ {cat.finished.rating}</span>
-                <span className="font-bold tabular-nums">{inr(cat.finished.price)}</span>
-              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Keep it road legal</p>
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {ROAD_LEGAL[kind].map((r) => (
+                  <li key={r} className="flex gap-2 text-[12px] leading-snug text-white/70">
+                    <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-cy" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
             </div>
           </motion.div>
         </AnimatePresence>
