@@ -124,18 +124,65 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
   );
 }
 
-/** Ghost word behind the vehicle; drifts slower than the vehicle for depth. */
+/**
+ * Ghost word behind the vehicle; drifts slower than the vehicle for depth.
+ * Every word is drawn into the same box at the same size, weight, spacing and baseline,
+ * so CARS, BIKES and FLEETS read as one set and sit at the same height behind each vehicle.
+ */
 function GhostWord({ cat, index, pos, reduce }: { cat: Category; index: number; pos: MotionValue<number>; reduce: boolean }) {
   const x = useTransform(pos, (t) => (reduce ? "0vw" : `${-(t - index) * 28}vw`));
   const opacity = useTransform(pos, (t) => clamp(1 - Math.abs(t - index) * 1.6));
+  const fill = `ghost-fill-${cat.key}`;
   return (
+    <motion.svg aria-hidden viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet" style={{ x, opacity }} className="absolute inset-0 h-full w-full overflow-visible">
+      <defs>
+        <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.075" />
+          <stop offset="0.85" stopColor="#fff" stopOpacity="0.01" />
+        </linearGradient>
+      </defs>
+      <text
+        x="500"
+        y="166"
+        textAnchor="middle"
+        fontSize="220"
+        letterSpacing="6"
+        fontWeight="800"
+        fill={`url(#${fill})`}
+        className="font-display"
+      >
+        {cat.word}
+      </text>
+    </motion.svg>
+  );
+}
+
+/** Red arrow that takes you to the neighbouring category; hidden where there is none. */
+function NavArrow({ dir, to, reduce, onGo }: { dir: -1 | 1; to: Category | undefined; reduce: boolean; onGo: () => void }) {
+  const arrow = (
     <motion.span
       aria-hidden
-      style={{ x, opacity }}
-      className="font-display absolute inset-x-0 text-center text-[22vw] font-extrabold leading-none tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.07)] lg:text-[17vw]"
+      animate={reduce ? undefined : { x: [0, dir * 7, 0] }}
+      transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+      className="inline-block text-lg leading-none text-a1"
     >
-      {cat.word}
+      {dir < 0 ? "←" : "→"}
     </motion.span>
+  );
+  return (
+    <button
+      type="button"
+      onClick={onGo}
+      disabled={!to}
+      aria-label={to ? `Go to ${to.label}` : undefined}
+      aria-hidden={!to}
+      tabIndex={to ? 0 : -1}
+      className={`pointer-events-auto flex items-center gap-2.5 rounded-full px-2 py-1.5 uppercase transition hover:text-white ${dir < 0 ? "justify-self-end" : "justify-self-start"} ${to ? "" : "invisible"}`}
+    >
+      {dir < 0 && arrow}
+      <span>{to?.label ?? "\u00a0"}</span>
+      {dir > 0 && arrow}
+    </button>
   );
 }
 
@@ -253,7 +300,6 @@ export function CategoryHero() {
   });
 
   const floorX = useTransform(pos, (t) => `${-t * 520}px`);
-  const hintOpacity = useTransform(pos, [0, 0.25], [1, 0]);
 
   /** Scroll to the point where category i is resting. */
   const goTo = useCallback((i: number) => {
@@ -270,7 +316,7 @@ export function CategoryHero() {
 
   return (
     <section ref={ref} id="top" aria-label="Choose your vehicle" className="relative" style={{ height: `${N * 100 + 40}svh` }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:100vw] [--veh-tall:78vw] sm:[--veh:80vw] sm:[--veh-tall:60vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(38vw,620px)]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:94vw] [--veh-tall:62vw] sm:[--veh:80vw] sm:[--veh-tall:50vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(31vw,500px)]">
         {/* Light and floor */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-20%] h-[90%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.09),transparent_60%)]" />
@@ -284,8 +330,8 @@ export function CategoryHero() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.85)_100%)]" />
         </div>
 
-        {/* Ghost word */}
-        <div className="pointer-events-none absolute inset-x-0 top-[47%] -translate-y-1/2 lg:top-[54%]">
+        {/* Ghost word: one shared box, centred on the stage */}
+        <div className="pointer-events-none absolute left-1/2 top-[46%] aspect-[1000/170] w-[88vw] -translate-x-1/2 -translate-y-1/2 sm:w-[72vw] lg:top-[50%] lg:w-[min(62vw,960px)]">
           {CATEGORIES.map((c, i) => (
             <GhostWord key={c.key} cat={c} index={i} pos={pos} reduce={reduce} />
           ))}
@@ -333,13 +379,15 @@ export function CategoryHero() {
           ))}
         </div>
 
-        {/* Scroll hint */}
-        <motion.div style={{ opacity: hintOpacity }} className="pointer-events-none absolute bottom-[36.5%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/55 lg:bottom-[16.5%]">
-          Scroll to switch
-          <motion.span animate={reduce ? undefined : { x: [0, 8, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} className="text-lg text-a1">
-            →
-          </motion.span>
-        </motion.div>
+        {/* Direction arrows: on every category, pointing to the one before and the one after */}
+        <nav
+          aria-label="Switch vehicle"
+          className="pointer-events-none absolute bottom-[36%] left-1/2 z-10 grid w-[min(94vw,560px)] -translate-x-1/2 grid-cols-[1fr_auto_1fr] items-center gap-2 whitespace-nowrap font-mono text-[10px] tracking-[0.25em] text-white/60 sm:gap-4 sm:tracking-[0.3em] lg:bottom-[16%]"
+        >
+          <NavArrow dir={-1} to={CATEGORIES[active - 1]} reduce={reduce} onGo={() => goTo(active - 1)} />
+          <span className="uppercase text-white/35">Scroll</span>
+          <NavArrow dir={1} to={CATEGORIES[active + 1]} reduce={reduce} onGo={() => goTo(active + 1)} />
+        </nav>
 
         {/* Left: category name and sub-filters (desktop) */}
         <div className="absolute left-6 top-[42%] z-10 hidden w-[230px] lg:block xl:left-10">

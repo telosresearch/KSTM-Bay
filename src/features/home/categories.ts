@@ -9,10 +9,14 @@
  * off-axis. `ground` is where the tyres touch the floor (fraction of image height)
  * so every vehicle sits on the same floor line.
  *
+ * Every vehicle is a true side profile, graded black with a cool rim light so it sits on
+ * the dark stage. Each wheel disc is lit evenly, so it looks the same at every angle while it
+ * turns; parts that do not turn (fork, swingarm) sit on top in the `occ` layer.
+ *
  * Photo sources (credited in the footer):
- * - Car: Unsplash photo-1485291571150-772bcfc10da5 (Unsplash Licence), repainted silver, mirrored.
- * - Bike: Unsplash G3pJwLEjTFA by NØRR FØTOGRAFIE (Unsplash Licence), Ducati 1199 Panigale.
- * - Truck: Pexels 33325114 (Pexels Licence), studio tractor unit repainted dark green, mirrored.
+ * - Car: Unsplash photo-1485291571150-772bcfc10da5 (Unsplash Licence), graded black and silver, mirrored.
+ * - Bike: Pexels 12034937 (Pexels Licence), Ducati Panigale V2 on the move, rider toned down.
+ * - Truck: Pexels 34610866 (Pexels Licence), Toyota Tacoma TRD Pro repainted dark green, mirrored.
  */
 
 export type CategoryKey = "car" | "bike" | "truck";
@@ -46,12 +50,12 @@ export const CATEGORIES: Category[] = [
     label: "Cars",
     noun: "car",
     word: "CARS",
-    img: { src: "/hero/car.webp", w: 1800, h: 503, ground: 0.9535 },
+    img: { src: "/hero/car.webp", w: 1800, h: 501, ground: 0.983 },
     scale: 1,
     tyre: 1.11,
     wheels: [
-      { src: "/hero/car-wheel0.webp", x: 78.4334, y: 73.813, d: 12.2222, k: 1 },
-      { src: "/hero/car-wheel1.webp", x: 16.0313, y: 73.813, d: 12.2222, k: 1 },
+      { src: "/hero/car-wheel0.webp", x: 78.3629, y: 73.9917, d: 12.1111, k: 1 },
+      { src: "/hero/car-wheel1.webp", x: 16.0584, y: 73.9917, d: 12.1111, k: 1 },
     ],
     blurb: "Hatchbacks to sedans, SUVs, 4x4s and EVs.",
     filters: ["Hatch & sedan", "SUV & 4x4", "EV"],
@@ -69,18 +73,18 @@ export const CATEGORIES: Category[] = [
     label: "Bikes",
     noun: "bike",
     word: "BIKES",
-    img: { src: "/hero/bike.webp", w: 1800, h: 1057, ground: 0.9525, occ: "/hero/bike-occ.webp" },
+    img: { src: "/hero/bike.webp", w: 1800, h: 1305, ground: 0.9858, occ: "/hero/bike-occ.webp" },
     scale: 1,
     tall: true,
     tyre: 1,
     wheels: [
-      { src: "/hero/bike-wheel0.webp", x: 13.2477, y: 66.8378, d: 25.7778, k: 0.94 },
-      { src: "/hero/bike-wheel1.webp", x: 83.391, y: 71.636, d: 32, k: 0.88 },
+      { src: "/hero/bike-wheel0.webp", x: 14.6729, y: 77.7898, d: 26.8889, k: 0.9 },
+      { src: "/hero/bike-wheel1.webp", x: 83.5684, y: 75.657, d: 28.1111, k: 0.92 },
     ],
     blurb: "Sport, naked, cruisers, classics and scooters.",
     filters: ["Sport", "Cruiser & classic", "Scooter"],
     shops: 286,
-    job: { id: "KB-2702", title: "Panigale 1199 · track-day spec", spec: "Carbon fairings, Termignoni-style exhaust, rearsets", budget: "₹2.5L – ₹3.5L", city: "Coimbatore" },
+    job: { id: "KB-2702", title: "Panigale V2 · track-day spec", spec: "Carbon fairings, Termignoni-style exhaust, rearsets", budget: "₹2.5L – ₹3.5L", city: "Coimbatore" },
     bids: [
       { shop: "Ghat Road Moto", city: "Gandhipuram", price: 298000, days: 10, rating: 4.9 },
       { shop: "Café Thump", city: "Peelamedu", price: 276500, days: 12, rating: 4.8 },
@@ -93,19 +97,17 @@ export const CATEGORIES: Category[] = [
     label: "Trucks & fleets",
     noun: "truck",
     word: "FLEETS",
-    img: { src: "/hero/truck.webp", w: 1800, h: 1061, ground: 0.9821 },
-    scale: 1,
-    tall: true,
+    img: { src: "/hero/truck.webp", w: 1800, h: 647, ground: 0.993 },
+    scale: 0.88,
     tyre: 1,
     wheels: [
-      { src: "/hero/truck-wheel0.webp", x: 28.77, y: 85.5279, d: 14.4444, k: 1 },
-      { src: "/hero/truck-wheel1.webp", x: 90.8634, y: 86.2302, d: 14.2222, k: 1 },
-      { src: "/hero/truck-wheel2.webp", x: 74.7782, y: 86.3305, d: 14.2222, k: 1 },
+      { src: "/hero/truck-wheel0.webp", x: 78.4987, y: 78.3271, d: 15.2222, k: 1 },
+      { src: "/hero/truck-wheel1.webp", x: 15.4399, y: 78.4313, d: 15.2222, k: 1 },
     ],
     blurb: "Trucks, pickups, vans and whole commercial fleets.",
     filters: ["Truck & trailer", "Pickup & van", "Fleet livery"],
     shops: 93,
-    job: { id: "KB-2735", title: "8 tractor units · fleet livery", spec: "Forest green wrap, LED roof bar, side skirts", budget: "₹4L – ₹5L", city: "Hosur" },
+    job: { id: "KB-2735", title: "6 Tacoma pickups · fleet livery", spec: "Forest green wrap, LED light bar, bed racks", budget: "₹4L – ₹5L", city: "Hosur" },
     bids: [
       { shop: "Fleetline Bodies", city: "Hosur", price: 448000, days: 10, rating: 4.8 },
       { shop: "Roadline Livery", city: "Chennai", price: 426000, days: 12, rating: 4.7 },
@@ -117,6 +119,6 @@ export const CATEGORIES: Category[] = [
 
 export const HERO_PHOTO_CREDITS = [
   { label: "Car photo", credit: "Unsplash", license: "Unsplash Licence", page: "https://images.unsplash.com/photo-1485291571150-772bcfc10da5" },
-  { label: "Bike photo", credit: "NØRR FØTOGRAFIE on Unsplash", license: "Unsplash Licence", page: "https://unsplash.com/photos/a-red-motorcycle-parked-on-the-side-of-a-road-G3pJwLEjTFA" },
-  { label: "Truck photo", credit: "Pexels", license: "Pexels Licence", page: "https://www.pexels.com/photo/sleek-modern-tractor-trailer-in-studio-33325114/" },
+  { label: "Bike photo", credit: "Pexels", license: "Pexels Licence", page: "https://www.pexels.com/photo/12034937/" },
+  { label: "Truck photo", credit: "Pexels", license: "Pexels Licence", page: "https://www.pexels.com/photo/34610866/" },
 ];

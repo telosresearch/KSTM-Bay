@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { ExplainerStrip } from "@/features/explainers/ExplainerVideo";
 import { DemoBanner } from "@/features/marketplace/DemoBanner";
@@ -11,12 +12,12 @@ import {
   BUDGET_PRESETS,
   CITIES,
   MAX_PHOTOS,
-  MOD_TYPES,
   formatINR,
   modLabel,
 } from "@/features/marketplace/options";
 import { shrinkPhoto } from "@/features/marketplace/photos";
 import { JobDraft } from "@/features/marketplace/types";
+import { VEHICLE_COPY, VEHICLE_KINDS, toVehicleKind, type VehicleKind } from "@/features/marketplace/vehicles";
 
 type Form = {
   make: string;
@@ -32,7 +33,7 @@ type Form = {
 };
 
 const STEPS = [
-  { title: "Your car", fields: ["make", "model", "year", "photos"] },
+  { title: "Your vehicle", fields: ["make", "model", "year", "photos"] },
   { title: "The mods", fields: ["modTypes", "description"] },
   { title: "City & budget", fields: ["city", "budgetMin", "budgetMax"] },
   { title: "Review", fields: [] },
@@ -50,7 +51,21 @@ function toDraft(f: Form) {
 }
 
 export default function PostJobPage() {
+  // useSearchParams needs a Suspense boundary so the page can still be prerendered.
+  return (
+    <Suspense>
+      <PostJobForm />
+    </Suspense>
+  );
+}
+
+function PostJobForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const vehicle: VehicleKind = toVehicleKind(params.get("vehicle"));
+  const type = params.get("type");
+  const copy = VEHICLE_COPY[vehicle];
+  const steps = STEPS.map((s, i) => (i === 0 ? { ...s, title: copy.stepTitle } : s));
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -67,6 +82,12 @@ export default function PostJobPage() {
     biddingDays: 7,
   });
 
+  // Switching vehicle drops mods that the new vehicle doesn't offer.
+  useEffect(() => {
+    const ids: string[] = VEHICLE_COPY[vehicle].mods.map((m) => m.id);
+    setF((p) => (p.modTypes.every((m) => ids.includes(m)) ? p : { ...p, modTypes: p.modTypes.filter((m) => ids.includes(m)) }));
+  }, [vehicle]);
+
   const set = <K extends keyof Form>(k: K, v: Form[K]) => {
     setF((p) => ({ ...p, [k]: v }));
     setErrors((e) => ({ ...e, [k]: "" }));
@@ -79,7 +100,7 @@ export default function PostJobPage() {
     if (!res.success) {
       for (const issue of res.error.issues) {
         const k = String(issue.path[0]);
-        if (fields.includes(k) && !errs[k]) errs[k] = issue.message;
+        if (fields.includes(k) && !errs[k]) errs[k] = k in copy.errors ? copy.errors[k as keyof typeof copy.errors] : issue.message;
       }
     }
     setErrors(errs);
@@ -120,8 +141,29 @@ export default function PostJobPage() {
       <SiteHeader />
       <DemoBanner />
       <main className="mx-auto mt-10 max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-a2">Post a job</p>
-        <h1 className="disp mt-2 text-4xl sm:text-5xl">Get <span className="grad-text">competing</span> mods.</h1>
+        <nav aria-label="Vehicle" className="mb-6 flex flex-wrap gap-1.5">
+          {VEHICLE_KINDS.map((k) => (
+            <Link
+              key={k}
+              href={`/jobs/new?vehicle=${k}`}
+              replace
+              scroll={false}
+              aria-current={k === vehicle ? "page" : undefined}
+              className={`rounded-full border px-3 py-1.5 text-sm transition ${k === vehicle ? "border-a1 bg-a1/10 font-semibold" : "border-line text-mut hover:border-mut hover:text-txt"}`}
+            >
+              {VEHICLE_COPY[k].tab}
+            </Link>
+          ))}
+        </nav>
+        <p className="font-mono text-xs uppercase tracking-widest text-a2">
+          {copy.eyebrow}
+          {type && <span className="ml-2 rounded-full border border-line px-2 py-0.5 normal-case tracking-normal text-mut">{type}</span>}
+        </p>
+        <h1 className="disp mt-2 text-4xl sm:text-5xl">
+          {copy.heading[0]}
+          <span className="grad-text">{copy.heading[1]}</span>
+          {copy.heading[2]}
+        </h1>
         {step === 0 && (
           <div className="mt-6">
             <ExplainerStrip role="owner" />
@@ -129,8 +171,8 @@ export default function PostJobPage() {
         )}
 
         <ol className="mt-8 grid grid-cols-4 gap-2" aria-label="Steps">
-          {STEPS.map((s, i) => (
-            <li key={s.title}>
+          {steps.map((s, i) => (
+            <li key={i}>
               <button
                 type="button"
                 disabled={i > step}
@@ -152,21 +194,21 @@ export default function PostJobPage() {
             <>
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field label="Make" error={errors.make}>
-                  <input className={input} value={f.make} onChange={(e) => set("make", e.target.value)} placeholder="Hyundai" />
+                  <input className={input} value={f.make} onChange={(e) => set("make", e.target.value)} placeholder={copy.placeholders.make} />
                 </Field>
                 <Field label="Model" error={errors.model}>
-                  <input className={input} value={f.model} onChange={(e) => set("model", e.target.value)} placeholder="Creta" />
+                  <input className={input} value={f.model} onChange={(e) => set("model", e.target.value)} placeholder={copy.placeholders.model} />
                 </Field>
                 <Field label="Year" error={errors.year}>
-                  <input className={input} inputMode="numeric" value={f.year} onChange={(e) => set("year", e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="2022" />
+                  <input className={input} inputMode="numeric" value={f.year} onChange={(e) => set("year", e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder={copy.placeholders.year} />
                 </Field>
               </div>
-              <Field label={`Photos (${f.photos.length}/${MAX_PHOTOS})`} hint="Front, side and rear work best. Shops draw their renders on these." error={errors.photos}>
+              <Field label={`Photos (${f.photos.length}/${MAX_PHOTOS})`} hint={copy.photoHint} error={errors.photos}>
                 <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
                   {f.photos.map((src, i) => (
                     <div key={i} className="group relative aspect-square overflow-hidden rounded-lg border border-line">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt={`Car photo ${i + 1}`} className="h-full w-full object-cover" />
+                      <img src={src} alt={`${copy.stepTitle.replace("Your ", "")} photo ${i + 1}`} className="h-full w-full object-cover" />
                       <button
                         type="button"
                         onClick={() => set("photos", f.photos.filter((_, j) => j !== i))}
@@ -191,9 +233,9 @@ export default function PostJobPage() {
 
           {step === 1 && (
             <>
-              <Field label="What do you want done?" hint="Pick everything you're open to." error={errors.modTypes}>
+              <Field label={copy.modsLabel} hint="Pick everything you're open to." error={errors.modTypes}>
                 <div className="grid gap-2 sm:grid-cols-3">
-                  {MOD_TYPES.map((m) => {
+                  {copy.mods.map((m) => {
                     const on = f.modTypes.includes(m.id);
                     return (
                       <button
@@ -203,19 +245,19 @@ export default function PostJobPage() {
                         onClick={() => set("modTypes", on ? f.modTypes.filter((x) => x !== m.id) : [...f.modTypes, m.id])}
                         className={`rounded-xl border p-3 text-left transition ${on ? "border-a1 bg-a1/10" : "border-line hover:border-mut"}`}
                       >
-                        <span className="block font-semibold">{on ? "✓ " : ""}{m.label}</span>
+                        <span className="block font-semibold">{on ? "✓ " : ""}{modLabel(m.id)}</span>
                         <span className="block text-xs text-mut">{m.hint}</span>
                       </button>
                     );
                   })}
                 </div>
               </Field>
-              <Field label="Describe the vibe" hint="Colours, reference builds, what you'll use the car for." error={errors.description}>
+              <Field label={copy.descLabel} hint={copy.descHint} error={errors.description}>
                 <textarea
                   className={`${input} min-h-32`}
                   value={f.description}
                   onChange={(e) => set("description", e.target.value)}
-                  placeholder="Nardo grey wrap, black 18 inch rims, smoked tail lamps. Daily driver in Chennai so it has to handle the rain."
+                  placeholder={copy.descPlaceholder}
                 />
                 <span className="text-right text-xs text-mut">{f.description.trim().length}/1500</span>
               </Field>
@@ -288,7 +330,7 @@ export default function PostJobPage() {
               )}
               <h2 className="text-xl font-bold">{makeTitle({ ...draft, modTypes: f.modTypes })}</h2>
               <dl className="grid gap-3 text-sm sm:grid-cols-2">
-                <Row k="Car" v={`${f.make} ${f.model} (${f.year})`} />
+                <Row k={copy.tab} v={`${f.make} ${f.model} (${f.year})`} />
                 <Row k="City" v={f.city} />
                 <Row k="Budget" v={`${formatINR(draft.budgetMin)} – ${formatINR(draft.budgetMax)}`} />
                 <Row k="Bidding open" v={`${f.biddingDays} days`} />
