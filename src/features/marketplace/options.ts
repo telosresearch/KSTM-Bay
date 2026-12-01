@@ -25,6 +25,10 @@ export const MOD_TYPES = [
   { id: "audio", label: "Audio", hint: "Head unit, speakers, sub" },
   { id: "suspension", label: "Suspension", hint: "Lowering springs, coilovers" },
   { id: "detailing", label: "Detailing", hint: "Ceramic coat, paint correction" },
+  { id: "performance", label: "Performance & exhaust", hint: "Exhaust, intake, ECU tune" },
+  { id: "ergonomics", label: "Seat & controls", hint: "Seat, clip-ons, rearsets, grips" },
+  { id: "livery", label: "Livery & branding", hint: "Fleet colours, logos, signage" },
+  { id: "utility", label: "Racks & utility", hint: "Canopy, bed liner, racks, toolboxes" },
   { id: "full", label: "Full build", hint: "Let the shops pitch the whole look" },
 ] as const;
 

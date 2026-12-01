@@ -1,5 +1,7 @@
 import { Logo } from "@/components/ui/Logo";
-import { HomeHeader, Hero } from "@/features/home/Hero";
+import { HomeHeader } from "@/features/home/Hero";
+import { CategoryHero } from "@/features/home/CategoryHero";
+import { HERO_PHOTO_CREDITS } from "@/features/home/categories";
 import { BuildOfTheMonth, Designers, FeaturedBuild, FinalCta, HowItWorks, Marquee, Shops, Stats } from "@/features/home/Sections";
 import { PHOTOS } from "@/features/home/photos";
 import { RolePicker } from "@/features/explainers/RolePicker";
@@ -9,7 +11,7 @@ export default function Home() {
     <div className="overflow-x-clip">
       <HomeHeader />
       <main>
-        <Hero />
+        <CategoryHero />
         <RolePicker />
         <Marquee />
         <Stats />
@@ -35,6 +37,21 @@ export default function Home() {
                 <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:text-white/70">
                   {p.credit}
                 </a>{" "}
+                ({p.license}){i < all.length - 1 ? ", " : "."}
+              </span>
+            ))}{" "}
+            Hero vehicles:{" "}
+            {HERO_PHOTO_CREDITS.map((p, i, all) => (
+              <span key={p.label}>
+                {p.page ? (
+                  <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:text-white/70">
+                    {p.label}, {p.credit}
+                  </a>
+                ) : (
+                  <>
+                    {p.label}, {p.credit}
+                  </>
+                )}{" "}
                 ({p.license}){i < all.length - 1 ? ", " : "."}
               </span>
             ))}
