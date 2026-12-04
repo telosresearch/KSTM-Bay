@@ -1,6 +1,6 @@
 # KSTM Bay
 
-**Post your car. Get competing mods.** A marketplace and community for custom car culture in South India. Owners post their car and a budget; verified detailing shops and 3D creators reply with renders and itemised quotes; payment sits in escrow until the owner approves the finished build. Around that: build showcases, comments, city chat rooms, and AI mod suggestions that respect Indian road rules (RTO, CMVR).
+**Post your car. Get competing mods.** A marketplace and community for custom car, bike and truck culture, live in India and Germany. Owners post their car and a budget; verified detailing shops and 3D creators reply with renders and itemised quotes; payment sits in escrow until the owner approves the finished build. Around that: build showcases, comments, city chat rooms, and AI mod suggestions that respect local road rules (RTO and CMVR in India, TÜV and StVZO in Germany).
 
 Brand: "Render Stack" logo (`src/components/ui/Logo.tsx`), dark theme with signal red `#FF3B2F`, amber `#FFB300` and trust cyan `#19E3C8` (tokens in `src/app/globals.css`).
 

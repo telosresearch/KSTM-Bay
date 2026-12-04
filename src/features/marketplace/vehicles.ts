@@ -17,7 +17,7 @@ export type VehicleCopy = {
   eyebrow: string;
   heading: [before: string, highlight: string, after: string];
   stepTitle: string;
-  placeholders: { make: string; model: string; year: string };
+  placeholders: { make: string; model: string; variant: string; year: string };
   photoHint: string;
   modsLabel: string;
   mods: ModChoice[];
@@ -35,7 +35,7 @@ export const VEHICLE_COPY: Record<VehicleKind, VehicleCopy> = {
     eyebrow: "Post a car job",
     heading: ["Get ", "competing", " mods."],
     stepTitle: "Your car",
-    placeholders: { make: "Hyundai", model: "Creta", year: "2022" },
+    placeholders: { make: "Hyundai", model: "Creta", variant: "SX(O) Turbo", year: "2022" },
     photoHint: "Front, side and rear work best. Shops draw their renders on these.",
     modsLabel: "What do you want done?",
     mods: [
@@ -52,7 +52,7 @@ export const VEHICLE_COPY: Record<VehicleKind, VehicleCopy> = {
     ],
     descLabel: "Describe the vibe",
     descHint: "Colours, reference builds, what you'll use the car for.",
-    descPlaceholder: "Nardo grey wrap, black 18 inch rims, smoked tail lamps. Daily driver in Chennai so it has to handle the rain.",
+    descPlaceholder: "Nardo grey wrap, black 18 inch rims, smoked tail lamps. Daily driver, so it has to handle the rain.",
     errors: { make: "Enter the car make, e.g. Hyundai", model: "Enter the model, e.g. Creta", photos: "Add at least one photo of your car" },
   },
   bike: {
@@ -61,7 +61,7 @@ export const VEHICLE_COPY: Record<VehicleKind, VehicleCopy> = {
     eyebrow: "Post a bike job",
     heading: ["Get ", "competing", " bike builds."],
     stepTitle: "Your bike",
-    placeholders: { make: "Royal Enfield", model: "Classic 350", year: "2023" },
+    placeholders: { make: "Royal Enfield", model: "Classic 350", variant: "Signals", year: "2023" },
     photoHint: "Both sides, plus close-ups of the tank and exhaust. Shops draw their renders on these.",
     modsLabel: "What should the shops work on?",
     mods: [
@@ -77,7 +77,7 @@ export const VEHICLE_COPY: Record<VehicleKind, VehicleCopy> = {
     ],
     descLabel: "Describe the build",
     descHint: "Colours, reference bikes, and whether it's a daily, a tourer or a track bike.",
-    descPlaceholder: "Gloss black tank with a red pinstripe, bar-end mirrors and a slip-on exhaust. Daily ride in Bengaluru with weekend runs to Nandi Hills.",
+    descPlaceholder: "Gloss black tank with a red pinstripe, bar-end mirrors and a slip-on exhaust. Daily ride with weekend runs into the hills.",
     errors: { make: "Enter the bike make, e.g. Royal Enfield", model: "Enter the model, e.g. Classic 350", photos: "Add at least one photo of your bike" },
   },
   truck: {
@@ -86,7 +86,7 @@ export const VEHICLE_COPY: Record<VehicleKind, VehicleCopy> = {
     eyebrow: "Post a truck or fleet job",
     heading: ["Get ", "competing", " fleet quotes."],
     stepTitle: "Your truck",
-    placeholders: { make: "Toyota", model: "Hilux", year: "2021" },
+    placeholders: { make: "Toyota", model: "Hilux", variant: "High 4x4", year: "2021" },
     photoHint: "Full side, front and rear. For a fleet, photos of one unit are enough. Shops draw their renders on these.",
     modsLabel: "What does the truck or fleet need?",
     mods: [
@@ -102,7 +102,7 @@ export const VEHICLE_COPY: Record<VehicleKind, VehicleCopy> = {
     ],
     descLabel: "Describe the job",
     descHint: "Colours, logos, how many units, and what the trucks carry.",
-    descPlaceholder: "Forest green wrap with our logo on both doors, a light bar and a bed rack. 6 pickups, all the same model, based in Coimbatore.",
+    descPlaceholder: "Forest green wrap with our logo on both doors, a light bar and a bed rack. 6 pickups, all the same model.",
     errors: { make: "Enter the make, e.g. Toyota or Tata", model: "Enter the model, e.g. Hilux", photos: "Add at least one photo of your truck" },
   },
 };

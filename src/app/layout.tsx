@@ -9,7 +9,7 @@ const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: [
 export const metadata: Metadata = {
   title: "KSTM Bay",
   description:
-    "Post your car, get competing mod renders and quotes from verified shops and 3D creators across South India.",
+    "Post your car, get competing mod renders and quotes from verified shops in India and Germany.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

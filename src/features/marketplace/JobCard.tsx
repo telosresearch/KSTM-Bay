@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Job } from "./types";
-import { formatINR, modLabel } from "./options";
+import { formatBudget, modLabel } from "./options";
 
 export function CarPhoto({ job, className = "" }: { job: Pick<Job, "photos" | "make" | "model">; className?: string }) {
   if (job.photos[0]) {
@@ -35,7 +35,7 @@ export function JobCard({ job }: { job: Job }) {
           ))}
         </div>
         <div className="mt-1 flex items-center justify-between text-sm">
-          <span className="font-semibold">{formatINR(job.budgetMin)} – {formatINR(job.budgetMax)}</span>
+          <span className="font-semibold">{formatBudget(job)}</span>
           <span className="text-mut">{job.bidCount} bids · {daysLeft(job.closesAt)}</span>
         </div>
       </div>

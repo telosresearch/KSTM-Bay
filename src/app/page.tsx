@@ -2,9 +2,8 @@ import { Logo } from "@/components/ui/Logo";
 import { HomeHeader } from "@/features/home/Hero";
 import { CategoryHero } from "@/features/home/CategoryHero";
 import { HERO_PHOTO_CREDITS } from "@/features/home/categories";
-import { BuildOfTheMonth, Designers, FeaturedBuild, FinalCta, HowItWorks, Marquee, Shops, Stats } from "@/features/home/Sections";
+import { BuildOfTheMonth, Contact, FeaturedBuild, FinalCta, Marquee, Shops, Stats } from "@/features/home/Sections";
 import { PHOTOS } from "@/features/home/photos";
-import { RolePicker } from "@/features/explainers/RolePicker";
 
 export default function Home() {
   return (
@@ -12,22 +11,20 @@ export default function Home() {
       <HomeHeader />
       <main>
         <CategoryHero />
-        <RolePicker />
         <Marquee />
-        <Stats />
-        <HowItWorks />
-        <FeaturedBuild />
         <BuildOfTheMonth />
-        <Designers />
+        <FeaturedBuild />
         <Shops />
+        <Stats />
         <FinalCta />
+        <Contact />
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="border-t border-white/10 bg-[#050507]">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 text-sm text-mut sm:px-6">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <Logo size={28} />
-            <span>Built for custom culture in South India</span>
+            <span>Built for custom culture in India and Germany</span>
             <span>© 2026 KSTM Bay</span>
           </div>
           <p className="text-center text-xs leading-relaxed text-white/35 sm:text-left">
