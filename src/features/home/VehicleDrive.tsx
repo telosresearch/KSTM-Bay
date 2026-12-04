@@ -1,24 +1,11 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- pre-cut vehicle layers are small static webp files */
-import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { EASE } from "./motion";
 import type { Category } from "./categories";
-
-/** A wheel that rolls with the vehicle: angle = distance travelled / tyre radius. */
-function RollingWheel({ w, x, radiusPx }: { w: Category["wheels"][number]; x: MotionValue<number>; radiusPx: number }) {
-  // Parked (x = 0) the wheel shows the photo's own angle.
-  const rotate = useTransform(x, (v) => (v / Math.max(radiusPx, 1)) * (180 / Math.PI));
-  return (
-    <div
-      className="absolute aspect-square"
-      style={{ left: `${w.x}%`, top: `${w.y}%`, width: `${w.d}%`, transform: `translate(-50%, -50%) scaleY(${w.k})` }}
-    >
-      <motion.img src={w.src} alt="" draggable={false} className="block h-full w-full select-none" style={{ rotate }} />
-    </div>
-  );
-}
+import { Wheels } from "./Wheels";
 
 /**
  * A category vehicle that drives in from the right and parks, its wheels turning
@@ -92,9 +79,8 @@ export function VehicleDrive({
             className="pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[0.14] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)]"
             style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
           />
-          <img src={cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} />
-          {boxW > 0 &&
-            cat.wheels.map((w) => <RollingWheel key={w.src} w={w} x={x} radiusPx={((w.d / 100) * boxW * cat.tyre) / 2} />)}
+          <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} />
+          <Wheels cat={cat} roll={x} boxW={boxW} />
           {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
           {children}
         </div>

@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/ui/SiteHeader";
 import { DemoBanner } from "@/features/marketplace/DemoBanner";
 import { CarPhoto, daysLeft } from "@/features/marketplace/JobCard";
 import { deleteJob, getJob } from "@/features/marketplace/jobs-repo";
-import { formatINR, modLabel } from "@/features/marketplace/options";
+import { formatBudget, modLabel } from "@/features/marketplace/options";
 import type { Job } from "@/features/marketplace/types";
 
 export default function JobPage() {
@@ -76,7 +76,7 @@ function JobView() {
               </div>
               <div className="rounded-2xl border border-line bg-panel p-5">
                 <p className="font-mono text-xs uppercase tracking-widest text-mut">Budget</p>
-                <p className="disp mt-1 text-3xl">{formatINR(job.budgetMin)} – {formatINR(job.budgetMax)}</p>
+                <p className="disp mt-1 text-3xl">{formatBudget(job)}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {job.modTypes.map((m) => (

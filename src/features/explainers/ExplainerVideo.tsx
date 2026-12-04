@@ -27,7 +27,7 @@ function Poster({ src, className }: { src: string; className: string }) {
  * the YouTube player (so the page stays fast). With no video ID yet, it shows a
  * "coming soon" poster listing what the video will cover.
  */
-export function ExplainerVideo({ role, className = "" }: { role: Role; className?: string }) {
+export function ExplainerVideo({ role, className = "", compact = false }: { role: Role; className?: string; compact?: boolean }) {
   const v = EXPLAINERS[role];
   const [playing, setPlaying] = useState(false);
   const ready = Boolean(v.youtubeId);
@@ -72,8 +72,8 @@ export function ExplainerVideo({ role, className = "" }: { role: Role; className
           )}
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
-            <p className="disp text-2xl leading-tight">{v.title}</p>
-            {!ready && (
+            <p className={`disp leading-tight ${compact ? "text-lg" : "text-2xl"}`}>{v.title}</p>
+            {!ready && !compact && (
               <ul className="mt-3 flex flex-col gap-1.5 text-sm text-white/70">
                 {v.covers.map((c) => (
                   <li key={c} className="flex items-start gap-2">

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CITIES, MOD_TYPES, MAX_PHOTOS } from "./options";
+import { CITIES, MARKETS, MOD_TYPES, MAX_PHOTOS } from "./options";
 
 const modIds = MOD_TYPES.map((m) => m.id) as [string, ...string[]];
 const thisYear = new Date().getFullYear();
@@ -9,14 +9,21 @@ export const JobDraft = z
   .object({
     make: z.string().trim().min(2, "Enter the car make, e.g. Hyundai").max(40),
     model: z.string().trim().min(1, "Enter the model, e.g. Creta").max(60),
+    /** Trim or edition, e.g. "SX(O) Turbo" or "Competition". Optional. */
+    variant: z.string().trim().max(60).optional(),
     year: z.number().int().min(1980, `Enter a year between 1980 and ${thisYear + 1}`).max(thisYear + 1, `Enter a year between 1980 and ${thisYear + 1}`),
     photos: z.array(z.string()).min(1, "Add at least one photo of your car").max(MAX_PHOTOS),
     modTypes: z.array(z.enum(modIds)).min(1, "Pick at least one kind of mod"),
     description: z.string().trim().min(20, "Tell shops a bit more (at least 20 characters)").max(1500),
+    country: z.enum(["IN", "DE"]),
     city: z.enum(CITIES, { message: "Pick your city" }),
-    budgetMin: z.number().int().min(1000, "Minimum budget is ₹1,000"),
-    budgetMax: z.number().int().max(5000000, "Maximum budget is ₹50L"),
+    budgetMin: z.number().int().min(1, "Enter a minimum budget"),
+    budgetMax: z.number().int().max(5000000, "That budget is above our limit"),
     biddingDays: z.number().int().min(1).max(30),
+  })
+  .refine((d) => (MARKETS[d.country].cities as readonly string[]).includes(d.city), {
+    message: "Pick a city in the country you chose",
+    path: ["city"],
   })
   .refine((d) => d.budgetMax >= d.budgetMin, {
     message: "Max budget must be at least the min budget",

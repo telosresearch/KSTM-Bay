@@ -16,11 +16,11 @@ import {
 } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EASE } from "./motion";
-import { CATEGORIES, type Bid, type Category } from "./categories";
+import { CATEGORIES, money, type Bid, type Category } from "./categories";
 import { VehicleDrive } from "./VehicleDrive";
+import { Wheels } from "./Wheels";
 
 const N = CATEGORIES.length;
-const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 /** Smooth start and stop between two resting categories. */
 const ease = (u: number) => u * u * (3 - 2 * u);
@@ -50,17 +50,20 @@ function useViewport() {
   return vw;
 }
 
-/** One wheel disc. It rolls exactly as far as the vehicle travels: angle = distance / tyre radius. */
-function Wheel({ w, o, radiusPx, travelPx, reduce }: { w: Category["wheels"][number]; o: MotionValue<number>; radiusPx: number; travelPx: number; reduce: boolean }) {
-  const rotate = useTransform(o, (v) => (reduce ? 0 : ((-v * travelPx) / Math.max(radiusPx, 1)) * (180 / Math.PI)));
-  return (
-    <div
-      className="absolute aspect-square"
-      style={{ left: `${w.x}%`, top: `${w.y}%`, width: `${w.d}%`, transform: `translate(-50%, -50%) scaleY(${w.k})` }}
-    >
-      <motion.img src={w.src} alt="" draggable={false} className="block h-full w-full select-none" style={{ rotate }} />
-    </div>
-  );
+/** Scale of a vehicle at offset v from its resting spot (matches the `scale` transform below). */
+const scaleAt = (v: number) => 1 - 0.2 * Math.min(Math.abs(v), 1.5);
+
+/**
+ * Distance a wheel has rolled, in px of the vehicle's own unscaled box, after the vehicle moved
+ * from offset 0 to v. On screen the vehicle moves travelPx per unit of v while it is drawn at
+ * scaleAt(v), so the box rolls travelPx / scale per unit: integrate that exactly.
+ */
+function rolledPx(v: number, travelPx: number) {
+  const a = Math.abs(v);
+  const k = Math.min(a, 1.5);
+  const f = -5 * Math.log(1 - 0.2 * k) + Math.max(a - 1.5, 0) / scaleAt(1.5);
+  // Moving left (v > 0) is a negative roll.
+  return -Math.sign(v) * f * travelPx;
 }
 
 /** One vehicle on the stage: drives in from the right, rests, drives out to the left. */
@@ -79,7 +82,8 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
   const travelPx = TRAVEL * vw;
   const o = useTransform(pos, (t) => t - index);
   const x = useTransform(o, (v) => (reduce ? 0 : -v * travelPx));
-  const scale = useTransform(o, (v) => (reduce ? 1 : 1 - 0.2 * Math.min(Math.abs(v), 1.5)));
+  const scale = useTransform(o, (v) => (reduce ? 1 : scaleAt(v)));
+  const roll = useTransform(o, (v) => (reduce ? 0 : rolledPx(v, travelPx)));
   const rotateY = useTransform(o, (v) => (reduce ? 0 : clamp(v, -1, 1) * -16));
   const opacity = useTransform(o, (v) => clamp(1 - Math.abs(v) * (reduce ? 2 : 1.35)));
   const filter = useTransform(o, (v) => {
@@ -106,10 +110,8 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
             className="pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[0.16] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)]"
             style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
           />
-          <img src={cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
-          {cat.wheels.map((w) => (
-            <Wheel key={w.src} w={w} o={o} radiusPx={((w.d / 100) * boxW * cat.tyre) / 2} travelPx={travelPx} reduce={reduce} />
-          ))}
+          <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
+          <Wheels cat={cat} roll={roll} boxW={boxW} />
           {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
           {/* light sweep across the body each time this vehicle comes to rest */}
           {!reduce && active && settled && (
@@ -234,7 +236,7 @@ function QuoteCard({ cat }: { cat: Category }) {
                 <p className="text-[11px] text-white/45">★ {b.rating} · {b.days} days</p>
               </div>
               <div className="pl-2 text-right">
-                <p className="text-[13px] font-bold tabular-nums">{inr(b.price)}</p>
+                <p className="text-[13px] font-bold tabular-nums">{money(b.price, cat.job.currency)}</p>
                 {b.price === best && <p className="text-[9px] font-bold uppercase tracking-wider text-a2">Best</p>}
               </div>
             </motion.li>
@@ -309,7 +311,7 @@ function FinishedCard({ cat }: { cat: Category }) {
       <p className="text-xs text-white/50">{cat.finished.mods}</p>
       <div className="mt-2 flex items-center justify-between text-xs">
         <span className="text-white/55">★ {cat.finished.rating} from {cat.finished.owner}</span>
-        <span className="font-bold tabular-nums">{inr(cat.finished.price)}</span>
+        <span className="font-bold tabular-nums">{money(cat.finished.price, cat.job.currency)}</span>
       </div>
     </div>
   );
@@ -414,22 +416,29 @@ export function CategoryHero() {
             initial={reduce ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.2 }}
-            className="font-display mt-4 text-[11vw] leading-[1] tracking-[-0.03em] sm:text-7xl lg:whitespace-nowrap lg:text-[80px]"
+            className="font-display mt-4 text-[13vw] leading-[1] tracking-[-0.03em] sm:text-7xl lg:whitespace-nowrap lg:text-[84px]"
           >
-            <span className="font-extralight">Custom, </span>
-            <span className="font-extrabold">without the gamble.</span>
+            <span className="font-extralight">Unleash </span>
+            <span className="font-extrabold">the ride.</span>
           </motion.h1>
           <motion.ul
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5 font-mono sm:gap-x-8 text-[10px] uppercase tracking-[0.3em] text-white/70 sm:mt-6 sm:text-[11px]"
+            aria-label="Build it. Bid it. Ride it."
+            className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-white/70 sm:mt-6 sm:gap-x-8 sm:text-[11px]"
           >
-            {["Real buyers", "See it before you pay", "Ranks not for sale"].map((t) => (
-              <li key={t} className="flex items-center gap-3">
+            {["Build it.", "Bid it.", "Ride it."].map((t, i) => (
+              <motion.li
+                key={t}
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE, delay: 0.55 + i * 0.12 }}
+                className="flex items-center gap-3"
+              >
                 <span className="h-px w-5 bg-a1" />
                 {t}
-              </li>
+              </motion.li>
             ))}
           </motion.ul>
         </div>
@@ -517,7 +526,7 @@ export function CategoryHero() {
                   ))}
                 </div>
                 <p className="mt-2 text-[11px] text-white/50">
-                  <span className="text-cy">●</span> {cat.bids.length} shops quoting · best {inr(Math.min(...cat.bids.map((b) => b.price)))}
+                  <span className="text-cy">●</span> {cat.bids.length} shops quoting · best {money(Math.min(...cat.bids.map((b) => b.price)), cat.job.currency)}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -569,9 +578,6 @@ export function CategoryHero() {
             <div className="flex items-center gap-2 text-xs sm:text-sm">
               <a href="#shops" className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-medium text-white/80 backdrop-blur transition hover:border-white/40 hover:text-white">
                 I run a shop
-              </a>
-              <a href="#designers" className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-medium text-white/80 backdrop-blur transition hover:border-white/40 hover:text-white">
-                I&apos;m a 3D freelancer
               </a>
             </div>
           </div>
