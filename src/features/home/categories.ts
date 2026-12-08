@@ -98,8 +98,14 @@ export const CATEGORIES: Category[] = [
     scale: 1.12,
     tall: true,
     wheels: [
-      { r: 14.3683, layers: [{ src: "/hero/v5/bike-f-rim.webp", x: 14.6259, y: 74.477, d: 19.9804, spin: true }] },
-      { r: 15.5338, layers: [{ src: "/hero/v5/bike-r-rim.webp", x: 84.1038, y: 72.1993, d: 19.9804, spin: true }] },
+      { r: 14.3683, layers: [
+        { src: "/hero/v5/bike-f-tyre.webp", x: 14.6259, y: 74.477, d: 24.4858, spin: true },
+        { src: "/hero/v5/bike-f-rim.webp", x: 14.6259, y: 74.477, d: 19.9804, spin: true },
+      ] },
+      { r: 15.5338, layers: [
+        { src: "/hero/v5/bike-r-tyre.webp", x: 84.1038, y: 72.1993, d: 24.4858, spin: true },
+        { src: "/hero/v5/bike-r-rim.webp", x: 84.1038, y: 72.1993, d: 19.9804, spin: true },
+      ] },
     ],
     blurb: "Sport, naked, cruisers, classics and scooters.",
     filters: ["Sport", "Cruiser & classic", "Scooter"],
