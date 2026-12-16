@@ -1199,3 +1199,61 @@ html.theme-slatemetblack {
 html.theme-slatemetblack .car-plate, html.theme-slatemetblack .car-plate-refl { content: url(/hero/v5/car-studio-plate-metblack.webp); }
 html.theme-slatemetblack .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
 html.theme-slateplum, html.theme-slatemetblack { --ghost-word: #f3efe6; --ghost-word-a: 0.85; --ghost-word-b: 0.6; }
+
+/* Slate with teal-render-style paint: warm purple and rich black */
+html.theme-slatewarmpurple {
+  --bg: #7c8792; --stage: #7c8792; --txt: #0d0f12; --mut: #343940; --line: rgba(0,0,0,0.12); --color-white: #0d0f12;
+  --a1: #ff4a1c; --a2: #ff8a1f; --cy: #0b7d70;
+  --spot: rgba(170,180,190,0.95); --vignette: rgba(20,30,42,0.30);
+  --card: rgba(244,244,242,0.86); --card-line: rgba(255,255,255,0.45);
+  --card-shadow: 0 24px 54px -20px rgba(10,12,16,0.42), 0 1px 3px rgba(10,12,16,0.1);
+  --best-line: rgba(255,74,28,0.8); --best-bg: rgba(255,74,28,0.08); --best-ink: #ff4a1c;
+  --ghost-word: #ffffff; --ghost-word-a: 0.26; --ghost-word-b: 0.078;
+  --cta-shadow: 0 14px 36px -12px rgba(220,60,20,0.55); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.28); --refl-a: 0.32; --car-filter: none; --amb: rgba(40,52,66,0.12); --amb-top: rgba(255,255,255,0.06); --contact: transparent;
+}
+html.theme-slatewarmpurple .car-plate, html.theme-slatewarmpurple .car-plate-refl { content: url(/hero/v5/car-studio-plate-warmpurple.webp); }
+html.theme-slatewarmpurple .car-ambient { display: none !important; }
+html.theme-slaterichblack {
+  --bg: #7c8792; --stage: #7c8792; --txt: #0d0f12; --mut: #343940; --line: rgba(0,0,0,0.12); --color-white: #0d0f12;
+  --a1: #ff4a1c; --a2: #ff8a1f; --cy: #0b7d70;
+  --spot: rgba(170,180,190,0.95); --vignette: rgba(20,30,42,0.30);
+  --card: rgba(244,244,242,0.86); --card-line: rgba(255,255,255,0.45);
+  --card-shadow: 0 24px 54px -20px rgba(10,12,16,0.42), 0 1px 3px rgba(10,12,16,0.1);
+  --best-line: rgba(255,74,28,0.8); --best-bg: rgba(255,74,28,0.08); --best-ink: #ff4a1c;
+  --ghost-word: #ffffff; --ghost-word-a: 0.26; --ghost-word-b: 0.078;
+  --cta-shadow: 0 14px 36px -12px rgba(220,60,20,0.55); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.28); --refl-a: 0.32; --car-filter: none; --amb: rgba(40,52,66,0.12); --amb-top: rgba(255,255,255,0.06); --contact: transparent;
+}
+html.theme-slaterichblack .car-plate, html.theme-slaterichblack .car-plate-refl { content: url(/hero/v5/car-studio-plate-richblack.webp); }
+html.theme-slaterichblack .car-ambient { display: none !important; }
+html.theme-slatewarmpurple, html.theme-slaterichblack { --ghost-word: #f3efe6; --ghost-word-a: 0.85; --ghost-word-b: 0.6; }
+
+/* 2K clarity versions of slate plum / metallic black */
+html.theme-slateplum2k {
+  --bg: #7c8792; --stage: #7c8792; --txt: #0d0f12; --mut: #343940; --line: rgba(0,0,0,0.12); --color-white: #0d0f12;
+  --a1: #ff4a1c; --a2: #ff8a1f; --cy: #0b7d70;
+  --spot: rgba(170,180,190,0.95); --vignette: rgba(20,30,42,0.30);
+  --card: rgba(244,244,242,0.86); --card-line: rgba(255,255,255,0.45);
+  --card-shadow: 0 24px 54px -20px rgba(10,12,16,0.42), 0 1px 3px rgba(10,12,16,0.1);
+  --best-line: rgba(255,74,28,0.8); --best-bg: rgba(255,74,28,0.08); --best-ink: #ff4a1c;
+  --ghost-word: #ffffff; --ghost-word-a: 0.26; --ghost-word-b: 0.078;
+  --cta-shadow: 0 14px 36px -12px rgba(220,60,20,0.55); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.28); --refl-a: 0.32; --car-filter: none; --amb: rgba(40,52,66,0.12); --amb-top: rgba(255,255,255,0.06); --contact: transparent;
+}
+html.theme-slateplum2k .car-plate, html.theme-slateplum2k .car-plate-refl { content: url(/hero/v5/car-studio-plate-plum-2k.webp); }
+html.theme-slateplum2k .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-slatemetblack2k {
+  --bg: #7c8792; --stage: #7c8792; --txt: #0d0f12; --mut: #343940; --line: rgba(0,0,0,0.12); --color-white: #0d0f12;
+  --a1: #ff4a1c; --a2: #ff8a1f; --cy: #0b7d70;
+  --spot: rgba(170,180,190,0.95); --vignette: rgba(20,30,42,0.30);
+  --card: rgba(244,244,242,0.86); --card-line: rgba(255,255,255,0.45);
+  --card-shadow: 0 24px 54px -20px rgba(10,12,16,0.42), 0 1px 3px rgba(10,12,16,0.1);
+  --best-line: rgba(255,74,28,0.8); --best-bg: rgba(255,74,28,0.08); --best-ink: #ff4a1c;
+  --ghost-word: #ffffff; --ghost-word-a: 0.26; --ghost-word-b: 0.078;
+  --cta-shadow: 0 14px 36px -12px rgba(220,60,20,0.55); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.28); --refl-a: 0.32; --car-filter: none; --amb: rgba(40,52,66,0.12); --amb-top: rgba(255,255,255,0.06); --contact: transparent;
+}
+html.theme-slatemetblack2k .car-plate, html.theme-slatemetblack2k .car-plate-refl { content: url(/hero/v5/car-studio-plate-metblack-2k.webp); }
+html.theme-slatemetblack2k .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-slateplum2k, html.theme-slatemetblack2k { --ghost-word: #f3efe6; --ghost-word-a: 0.85; --ghost-word-b: 0.6; }
