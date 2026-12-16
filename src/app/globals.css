@@ -69,9 +69,9 @@ html.light {
   --vignette: rgba(0, 0, 0, 0.018);
   --grid: transparent;
   --contact: transparent;
-  --reflect: 0.32;
+  --reflect: 0.38;
   --reflect-blur: blur(2.5px);
-  --reflect-len: 38%;
+  --reflect-len: 40%;
   --ghost-word: #1a1d24;
   --ghost-word-a: 0.085;
   --ghost-word-b: 0.05;
@@ -219,3 +219,8 @@ html.light .form-shell::after { box-shadow: 0 0 12px rgba(240, 48, 31, 0.45); }
 html.light header nav a { color: #111114; font-weight: 600; }
 html.light nav[aria-label="Switch vehicle"] { color: rgba(17, 17, 20, 0.85); }
 html.light nav[aria-label="Switch vehicle"] .uppercase { color: rgba(17, 17, 20, 0.85); }
+html.light .horizon {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.1) 22%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.1) 78%, transparent 96%);
+  filter: blur(0.6px);
+}

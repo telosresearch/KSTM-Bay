@@ -101,13 +101,28 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
         {/* contact shadow */}
         <div className="pointer-events-none absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-[var(--contact)] blur-xl" />
         <div ref={box} className="relative" style={{ aspectRatio: `${cat.img.w} / ${cat.img.h}`, transform: `translateY(${((1 - g) * 100).toFixed(2)}%)` }}>
-          {/* light theme: ambient occlusion where the car meets a bright floor */}
+          {/* light theme: the car resting on a bright floor. Underbody darkness fills the gap between the
+              sills and the floor, a tight contact line runs the length of the car, the tyres press dark
+              spots into it, and a soft penumbra spreads a little way across the floor. */}
           {cat.img.light && (
             <div aria-hidden className="light-only pointer-events-none absolute inset-0">
-              <div className="absolute left-[7%] right-[5%] h-[12%] rounded-[50%] bg-[rgba(0,0,0,0.22)] blur-[18px]" style={{ top: `${(g * 100 - 7).toFixed(2)}%` }} />
-              <div className="absolute left-[17%] right-[16%] h-[4.4%] rounded-[45%] bg-[rgba(0,0,0,0.6)] blur-[4px]" style={{ top: `${(g * 100 - 4.6).toFixed(2)}%` }} />
+              {/* penumbra on the floor, mostly just behind and in front of the contact line */}
+              <div className="absolute left-[2%] right-[0%] h-[9%] rounded-[50%] bg-[rgba(0,0,0,0.16)] blur-[14px]" style={{ top: `${(g * 100 - 5).toFixed(2)}%` }} />
+              {/* underbody: from the sill bottom down to the floor */}
+              <div
+                className="absolute left-[5%] right-[3.5%] blur-[2.5px]"
+                style={{
+                  top: "85.5%",
+                  height: `${(g * 100 - 85.5 + 0.6).toFixed(2)}%`,
+                  background: "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.88) 70%, rgba(0,0,0,0.95))",
+                  maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+                  WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+                }}
+              />
+              {/* contact line */}
+              <div className="absolute left-[4%] right-[2%] h-[1.4%] rounded-full bg-[rgba(0,0,0,0.9)] blur-[1.5px]" style={{ top: `${(g * 100 - 0.9).toFixed(2)}%`, maskImage: "linear-gradient(90deg, transparent, black 12%, black 88%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 12%, black 88%, transparent)" }} />
               {cat.wheels.map((w, k) => (
-                <div key={k} className="absolute h-[2.4%] w-[9.5%] -translate-x-1/2 rounded-[50%] bg-[rgba(0,0,0,0.85)] blur-[2px]" style={{ left: `${w.layers[0].x}%`, top: `${(g * 100 - 1.9).toFixed(2)}%` }} />
+                <div key={k} className="absolute h-[2.2%] w-[10.5%] -translate-x-1/2 rounded-[50%] bg-[rgba(0,0,0,0.95)] blur-[1.5px]" style={{ left: `${w.layers[0].x}%`, top: `${(g * 100 - 1.4).toFixed(2)}%` }} />
               ))}
             </div>
           )}
@@ -404,9 +419,8 @@ export function CategoryHero() {
               style={{ backgroundPositionX: floorX }}
             />
           </div>
-          <div className="absolute inset-x-0 bottom-[41%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent lg:bottom-[21%]" />
+          <div className="horizon absolute inset-x-0 bottom-[41%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent lg:bottom-[21%]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--vignette)_100%)]" />
-          <div className="light-only absolute inset-x-0 bottom-[41%] h-[22%] translate-y-full bg-gradient-to-b from-[rgba(0,0,0,0.032)] via-[rgba(0,0,0,0.01)] to-transparent lg:bottom-[21%]" />
         </div>
 
         {/* Ghost word: one shared box, centred on the stage */}
