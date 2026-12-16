@@ -101,10 +101,21 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
         {/* contact shadow */}
         <div className="pointer-events-none absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-[var(--contact)] blur-xl" />
         <div ref={box} className="relative" style={{ aspectRatio: `${cat.img.w} / ${cat.img.h}`, transform: `translateY(${((1 - g) * 100).toFixed(2)}%)` }}>
+          {/* light theme with a studio plate: car, contact shadow and floor reflection shot together */}
+          {cat.img.plate && (
+            <img
+              src={cat.img.plate.src}
+              alt=""
+              aria-hidden
+              draggable={false}
+              className="light-only pointer-events-none absolute max-w-none select-none"
+              style={{ left: `${cat.img.plate.box[0]}%`, top: `${cat.img.plate.box[1]}%`, width: `${cat.img.plate.box[2]}%`, height: `${cat.img.plate.box[3]}%` }}
+            />
+          )}
           {/* light theme: the car resting on a bright floor. Underbody darkness fills the gap between the
               sills and the floor, a tight contact line runs the length of the car, the tyres press dark
               spots into it, and a soft penumbra spreads a little way across the floor. */}
-          {cat.img.light && (
+          {cat.img.light && !cat.img.plate && (
             <div aria-hidden className="light-only pointer-events-none absolute inset-0">
               {/* penumbra on the floor, mostly just behind and in front of the contact line */}
               <div className="absolute left-[2%] right-[0%] h-[9%] rounded-[50%] bg-[rgba(0,0,0,0.16)] blur-[14px]" style={{ top: `${(g * 100 - 5).toFixed(2)}%` }} />
@@ -134,13 +145,13 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
               alt=""
               aria-hidden
               draggable={false}
-              className={`pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[var(--reflect)] [filter:var(--reflect-blur)] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_var(--reflect-len))] ${cat.img.light ? (k ? "light-only" : "dark-only") : ""}`}
+              className={`pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[var(--reflect)] [filter:var(--reflect-blur)] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_var(--reflect-len))] ${cat.img.light ? (k ? (cat.img.plate ? "hidden" : "light-only") : "dark-only") : ""}`}
               style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
             />
           ))}
           <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className={`absolute inset-0 h-full w-full select-none ${cat.img.light ? "dark-only" : ""}`} draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
-          {cat.img.light && <img src={cat.img.light} alt="" aria-hidden className="light-only absolute inset-0 h-full w-full select-none" draggable={false} />}
-          <Wheels cat={cat} roll={roll} boxW={boxW} />
+          {cat.img.light && !cat.img.plate && <img src={cat.img.light} alt="" aria-hidden className="light-only absolute inset-0 h-full w-full select-none" draggable={false} />}
+          <div className={`absolute inset-0 ${cat.img.plate ? "dark-only" : ""}`}><Wheels cat={cat} roll={roll} boxW={boxW} /></div>
           {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
           {/* light sweep across the body each time this vehicle comes to rest */}
           {!reduce && active && settled && (

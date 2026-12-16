@@ -221,6 +221,6 @@ html.light nav[aria-label="Switch vehicle"] { color: rgba(17, 17, 20, 0.85); }
 html.light nav[aria-label="Switch vehicle"] .uppercase { color: rgba(17, 17, 20, 0.85); }
 html.light .horizon {
   height: 2px;
-  background: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.1) 22%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.1) 78%, transparent 96%);
-  filter: blur(0.6px);
+  background: linear-gradient(90deg, transparent 8%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.04) 70%, transparent 92%);
+  filter: blur(1px);
 }
