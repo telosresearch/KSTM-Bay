@@ -108,7 +108,26 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
               alt=""
               aria-hidden
               draggable={false}
-              className="light-only pointer-events-none absolute max-w-none select-none"
+              className="car-plate light-only pointer-events-none absolute max-w-none select-none"
+              style={{ left: `${cat.img.plate.box[0]}%`, top: `${cat.img.plate.box[1]}%`, width: `${cat.img.plate.box[2]}%`, height: `${cat.img.plate.box[3]}%` }}
+            />
+          )}
+          {/* coloured rooms: the room's own colour wraps the lower body, as a darker room would */}
+          {cat.img.plate && (
+            <div
+              aria-hidden
+              className="car-ambient pointer-events-none absolute hidden"
+              style={{ left: `${cat.img.plate.box[0]}%`, top: `${cat.img.plate.box[1]}%`, width: `${cat.img.plate.box[2]}%`, height: `${cat.img.plate.box[3]}%`, maskImage: "url(/hero/v5/car-studio-plate.webp)", WebkitMaskImage: "url(/hero/v5/car-studio-plate.webp)", maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}
+            />
+          )}
+          {/* coloured rooms: the same car mirrored in a glossy floor (the white-room plate carries its own) */}
+          {cat.img.plate && (
+            <img
+              src="/hero/v5/car-studio-plate.webp"
+              alt=""
+              aria-hidden
+              draggable={false}
+              className="car-plate-refl pointer-events-none absolute hidden max-w-none select-none"
               style={{ left: `${cat.img.plate.box[0]}%`, top: `${cat.img.plate.box[1]}%`, width: `${cat.img.plate.box[2]}%`, height: `${cat.img.plate.box[3]}%` }}
             />
           )}
