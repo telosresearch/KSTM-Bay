@@ -425,3 +425,83 @@ html.theme-steel {
   --horizon: rgba(255,255,255,0.5); --refl-a: 0.3; --car-filter: brightness(0.98); --amb: rgba(30,60,110,0.12); --amb-top: rgba(255,255,255,0.08);
 }
 html.theme-steel .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+
+/* Light rooms round 3 (Dec 16): cool and neutral, like sage / silverstone / riviera / steel */
+html.theme-eucalyptus {
+  --bg: #d9e4df; --stage: #d5e1dc; --txt: #0f1f1c; --mut: #4a605a; --line: rgba(20,60,50,0.12);
+  --color-white: #0f1f1c;
+  --a1: #ff5533; --a2: #ff9640; --cy: #1b8f78;
+  --spot: rgba(244,250,247,0.95); --vignette: rgba(30,70,60,0.14);
+  --card: rgba(248,252,250,0.86); --card-line: rgba(20,60,50,0.10);
+  --card-shadow: 0 22px 50px -20px rgba(20,60,50,0.32), 0 1px 3px rgba(20,60,50,0.08);
+  --best-line: rgba(255,85,51,0.7); --best-bg: rgba(255,85,51,0.07); --best-ink: #ff5533;
+  --ghost-word: #ffffff; --ghost-word-a: 0.48; --ghost-word-b: 0.17;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.5); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.45); --refl-a: 0.30; --car-filter: none; --amb: rgba(40,90,80,0.10); --amb-top: rgba(255,255,255,0.08);
+}
+html.theme-eucalyptus .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-platinum {
+  --bg: #e7e8e9; --stage: #e3e4e5; --txt: #111214; --mut: #5a5d62; --line: rgba(25,28,35,0.12);
+  --color-white: #111214;
+  --a1: #d9231b; --a2: #ff7a1a; --cy: #11998a;
+  --spot: rgba(251,251,252,0.95); --vignette: rgba(40,42,48,0.12);
+  --card: rgba(253,253,253,0.9); --card-line: rgba(20,22,28,0.08);
+  --card-shadow: 0 22px 50px -20px rgba(25,28,35,0.32), 0 1px 3px rgba(25,28,35,0.08);
+  --best-line: rgba(217,35,27,0.7); --best-bg: rgba(217,35,27,0.07); --best-ink: #d9231b;
+  --ghost-word: #ffffff; --ghost-word-a: 0.55; --ghost-word-b: 0.19;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.5); --on-accent: #fff;
+  --horizon: rgba(20,22,28,0.09); --refl-a: 0.30; --car-filter: none; --amb: rgba(60,62,70,0.08); --amb-top: rgba(255,255,255,0.08);
+}
+html.theme-platinum .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-seafoam {
+  --bg: #d7ece5; --stage: #d2e9e2; --txt: #0a1e2e; --mut: #3c5a63; --line: rgba(10,70,60,0.12);
+  --color-white: #0a1e2e;
+  --a1: #ff5a2a; --a2: #ff9a3d; --cy: #0b8a7a;
+  --spot: rgba(240,250,246,0.95); --vignette: rgba(20,90,80,0.14);
+  --card: rgba(246,252,250,0.85); --card-line: rgba(10,70,60,0.10);
+  --card-shadow: 0 22px 50px -20px rgba(10,70,60,0.32), 0 1px 3px rgba(10,70,60,0.08);
+  --best-line: rgba(10,30,46,0.7); --best-bg: rgba(10,30,46,0.07); --best-ink: #0a1e2e;
+  --ghost-word: #ffffff; --ghost-word-a: 0.5; --ghost-word-b: 0.17;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.5); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.5); --refl-a: 0.30; --car-filter: none; --amb: rgba(30,110,100,0.10); --amb-top: rgba(255,255,255,0.08);
+}
+html.theme-seafoam .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-arctic {
+  --bg: #dfebf2; --stage: #dae7ef; --txt: #0b1a2e; --mut: #466079; --line: rgba(20,55,95,0.12);
+  --color-white: #0b1a2e;
+  --a1: #ff4f1f; --a2: #ff9a33; --cy: #0b8fa0;
+  --spot: rgba(245,250,253,0.95); --vignette: rgba(30,70,110,0.14);
+  --card: rgba(250,253,255,0.86); --card-line: rgba(20,60,100,0.09);
+  --card-shadow: 0 22px 50px -20px rgba(20,55,95,0.32), 0 1px 3px rgba(20,55,95,0.08);
+  --best-line: rgba(255,79,31,0.7); --best-bg: rgba(255,79,31,0.07); --best-ink: #ff4f1f;
+  --ghost-word: #ffffff; --ghost-word-a: 0.5; --ghost-word-b: 0.17;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.5); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.5); --refl-a: 0.30; --car-filter: none; --amb: rgba(40,80,130,0.10); --amb-top: rgba(255,255,255,0.08);
+}
+html.theme-arctic .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-fog {
+  --bg: #d9e0e4; --stage: #d4dbe0; --txt: #0f1a22; --mut: #4c5b66; --line: rgba(20,40,55,0.12);
+  --color-white: #0f1a22;
+  --a1: #ff5a24; --a2: #ffa03a; --cy: #0e9a90;
+  --spot: rgba(242,246,248,0.95); --vignette: rgba(30,50,65,0.16);
+  --card: rgba(247,250,251,0.86); --card-line: rgba(20,40,55,0.10);
+  --card-shadow: 0 22px 50px -20px rgba(20,40,55,0.32), 0 1px 3px rgba(20,40,55,0.08);
+  --best-line: rgba(14,154,144,0.7); --best-bg: rgba(14,154,144,0.07); --best-ink: #0b6f68;
+  --ghost-word: #ffffff; --ghost-word-a: 0.45; --ghost-word-b: 0.16;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.5); --on-accent: #fff;
+  --horizon: rgba(255,255,255,0.45); --refl-a: 0.30; --car-filter: none; --amb: rgba(40,60,75,0.11); --amb-top: rgba(255,255,255,0.08);
+}
+html.theme-fog .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-pearl {
+  --bg: #eff1f3; --stage: #ebedf0; --txt: #0d1424; --mut: #556075; --line: rgba(30,45,80,0.12);
+  --color-white: #0d1424;
+  --a1: #ff4d24; --a2: #ff9530; --cy: #178f86;
+  --spot: rgba(255,255,255,0.95); --vignette: rgba(40,55,90,0.10);
+  --card: rgba(255,255,255,0.9); --card-line: rgba(30,45,80,0.08);
+  --card-shadow: 0 22px 50px -20px rgba(30,45,80,0.32), 0 1px 3px rgba(30,45,80,0.08);
+  --best-line: rgba(40,80,200,0.7); --best-bg: rgba(40,80,200,0.07); --best-ink: #2448b8;
+  --ghost-word: #ffffff; --ghost-word-a: 0.6; --ghost-word-b: 0.21;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.5); --on-accent: #fff;
+  --horizon: rgba(30,45,80,0.08); --refl-a: 0.30; --car-filter: none; --amb: rgba(50,65,100,0.08); --amb-top: rgba(255,255,255,0.08);
+}
+html.theme-pearl .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
