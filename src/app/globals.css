@@ -522,3 +522,19 @@ html.theme-sportgrey {
 }
 html.theme-sportgrey .car-plate, html.theme-sportgrey .car-plate-refl { content: url(/hero/v5/car-studio-plate-black.webp); }
 html.theme-sportgrey .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+
+/* Same sports grey room with the silver v4 S15 */
+html.theme-sportsilver {
+  --bg: #9a9ea1; --stage: #979b9e; --txt: #0c0e11; --mut: #2f343a; --line: rgba(0, 0, 0, 0.12);
+  --color-white: #0c0e11;
+  --a1: #ff4a1c; --a2: #ff8a1f; --cy: #0b7d70;
+  --spot: rgba(196, 200, 203, 0.95); --vignette: rgba(30, 33, 37, 0.32);
+  --card: rgba(238, 240, 241, 0.86); --card-line: rgba(255, 255, 255, 0.45);
+  --card-shadow: 0 24px 54px -20px rgba(10, 12, 16, 0.45), 0 1px 3px rgba(10, 12, 16, 0.12);
+  --best-line: rgba(255, 74, 28, 0.8); --best-bg: rgba(255, 74, 28, 0.08);
+  --ghost-word: #ffffff; --ghost-word-a: 0.28; --ghost-word-b: 0.08;
+  --cta-shadow: 0 14px 36px -12px rgba(220, 60, 20, 0.6); --on-accent: #fff;
+  --horizon: rgba(255, 255, 255, 0.25); --refl-a: 0.30; --car-filter: none;
+  --amb: rgba(80, 84, 88, 0.10); --amb-top: rgba(255, 255, 255, 0.06);
+}
+html.theme-sportsilver .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
