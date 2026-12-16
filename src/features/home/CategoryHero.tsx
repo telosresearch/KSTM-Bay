@@ -101,6 +101,16 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
         {/* contact shadow */}
         <div className="pointer-events-none absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-[var(--contact)] blur-xl" />
         <div ref={box} className="relative" style={{ aspectRatio: `${cat.img.w} / ${cat.img.h}`, transform: `translateY(${((1 - g) * 100).toFixed(2)}%)` }}>
+          {/* light theme: ambient occlusion where the car meets a bright floor */}
+          {cat.img.light && (
+            <div aria-hidden className="light-only pointer-events-none absolute inset-0">
+              <div className="absolute left-[7%] right-[5%] h-[12%] rounded-[50%] bg-[rgba(0,0,0,0.22)] blur-[18px]" style={{ top: `${(g * 100 - 7).toFixed(2)}%` }} />
+              <div className="absolute left-[17%] right-[16%] h-[4.4%] rounded-[45%] bg-[rgba(0,0,0,0.6)] blur-[4px]" style={{ top: `${(g * 100 - 4.6).toFixed(2)}%` }} />
+              {cat.wheels.map((w, k) => (
+                <div key={k} className="absolute h-[2.4%] w-[9.5%] -translate-x-1/2 rounded-[50%] bg-[rgba(0,0,0,0.85)] blur-[2px]" style={{ left: `${w.layers[0].x}%`, top: `${(g * 100 - 1.9).toFixed(2)}%` }} />
+              ))}
+            </div>
+          )}
           {/* floor reflection */}
           {[cat.img.src, cat.img.light].map((s, k) => s && (
             <img
@@ -109,7 +119,7 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
               alt=""
               aria-hidden
               draggable={false}
-              className={`pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[var(--reflect)] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)] ${cat.img.light ? (k ? "light-only" : "dark-only") : ""}`}
+              className={`pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[var(--reflect)] [filter:var(--reflect-blur)] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_var(--reflect-len))] ${cat.img.light ? (k ? "light-only" : "dark-only") : ""}`}
               style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
             />
           ))}
@@ -208,7 +218,7 @@ function QuoteCard({ cat }: { cat: Category }) {
   const best = visible.length ? Math.min(...visible.map((b) => b.price)) : null;
 
   return (
-    <div className="w-[290px] rounded-2xl border border-white/10 bg-[var(--card)] p-4 shadow-[var(--card-shadow)] backdrop-blur-xl">
+    <div className="hero-card w-[290px] rounded-2xl border border-white/10 bg-[var(--card)] p-4 shadow-[var(--card-shadow)] backdrop-blur-xl">
       <div className="flex items-center justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Live quotes · {cat.job.city}</p>
         <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-cy">
@@ -232,7 +242,7 @@ function QuoteCard({ cat }: { cat: Category }) {
               exit={{ opacity: 0, transition: { duration: 0.2 } }}
               transition={{ duration: 0.5, ease: EASE }}
               className={`flex items-center justify-between rounded-lg border px-2.5 py-2 ${
-                b.price === best ? "border-a2/50 bg-a2/[0.07]" : "border-white/10 bg-white/[0.03]"
+                b.price === best ? "quote-best border-a2/50 bg-a2/[0.07]" : "quote-row border-white/10 bg-white/[0.03]"
               }`}
             >
               <div className="min-w-0">
@@ -306,7 +316,7 @@ function LaunchOverlay({ cat, x, y }: { cat: Category; x: number; y: number }) {
 
 function FinishedCard({ cat }: { cat: Category }) {
   return (
-    <div className="w-[290px] rounded-2xl border border-white/10 bg-[var(--card)] p-4 backdrop-blur-xl">
+    <div className="hero-card w-[290px] rounded-2xl border border-white/10 bg-[var(--card)] p-4 shadow-[var(--card-shadow)] backdrop-blur-xl">
       <div className="flex items-center justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Just finished</p>
         <span className="rounded-full border border-cy/30 bg-cy/10 px-2 py-0.5 text-[10px] font-semibold text-cy">Matched the render ✓</span>
@@ -396,6 +406,7 @@ export function CategoryHero() {
           </div>
           <div className="absolute inset-x-0 bottom-[41%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent lg:bottom-[21%]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--vignette)_100%)]" />
+          <div className="light-only absolute inset-x-0 bottom-[41%] h-[22%] translate-y-full bg-gradient-to-b from-[rgba(0,0,0,0.032)] via-[rgba(0,0,0,0.01)] to-transparent lg:bottom-[21%]" />
         </div>
 
         {/* Ghost word: one shared box, centred on the stage */}
@@ -423,7 +434,7 @@ export function CategoryHero() {
             className="font-display mt-4 text-[13vw] leading-[1] tracking-[-0.03em] sm:text-7xl lg:whitespace-nowrap lg:text-[84px]"
           >
             <span className="font-extralight">Unleash </span>
-            <span className="font-extrabold">the ride.</span>
+            <span className="font-extrabold">the ride<span className="ride-dot">.</span></span>
           </motion.h1>
           <motion.ul
             initial={reduce ? false : { opacity: 0 }}
@@ -465,7 +476,7 @@ export function CategoryHero() {
         </nav>
 
         {/* Left: category name and sub-filters (desktop) */}
-        <div className="absolute left-6 top-[42%] z-10 hidden w-[230px] lg:block xl:left-10">
+        <div className="light-hide absolute left-6 top-[42%] z-10 hidden w-[230px] lg:block xl:left-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={cat.key}
@@ -568,7 +579,7 @@ export function CategoryHero() {
                     <Link
                       href={`/jobs/new?vehicle=${cat.key}`}
                       onClick={(e) => onPost(e, cat)}
-                      className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-a1 to-a2 px-6 py-3 text-sm font-semibold text-[#0a0a0e] shadow-[var(--cta-shadow)] sm:text-base"
+                      className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-a1 to-a2 px-6 py-3 text-sm font-semibold text-[var(--on-accent)] shadow-[var(--cta-shadow)] sm:text-base"
                     >
                       <span className="relative z-10">Post my {cat.noun}, it&apos;s free</span>
                       <span className="relative z-10 transition group-hover:translate-x-1">→</span>
@@ -587,7 +598,7 @@ export function CategoryHero() {
           </div>
 
           {/* Progress */}
-          <div className="mx-auto mt-4 hidden max-w-7xl gap-1.5 lg:flex">
+          <div className="light-hide mx-auto mt-4 hidden max-w-7xl gap-1.5 lg:flex">
             {CATEGORIES.map((c, i) => (
               <ProgressBar key={c.key} index={i} pos={pos} />
             ))}

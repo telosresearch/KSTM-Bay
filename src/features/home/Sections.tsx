@@ -511,7 +511,7 @@ export function FinalCta() {
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/jobs/new" className="rounded-xl bg-gradient-to-r from-a1 to-a2 px-7 py-4 font-semibold text-[#0a0a0e] shadow-[var(--cta-shadow)] transition hover:brightness-110">
+          <Link href="/jobs/new" className="rounded-xl bg-gradient-to-r from-a1 to-a2 px-7 py-4 font-semibold text-[var(--on-accent)] shadow-[var(--cta-shadow)] transition hover:brightness-110">
             Post my ride →
           </Link>
           <a href="#contact" className="rounded-xl border border-white/20 bg-white/5 px-7 py-4 font-semibold backdrop-blur transition hover:bg-white/10">

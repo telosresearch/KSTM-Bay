@@ -28,6 +28,9 @@
   --ghost-bot: rgba(255, 255, 255, 0.005);
   --shops-bg: linear-gradient(160deg, #16161c 0%, #0b0b0f 55%, #07070a 100%);
   --cta-shadow: 0 12px 40px -10px rgba(255, 80, 40, 0.8);
+  --on-accent: #0a0a0e;
+  --reflect-blur: none;
+  --reflect-len: 35%;
 }
 
 @theme inline {
@@ -47,35 +50,43 @@
 /* Light theme ("white mode"): <html class="light">. Tailwind's white/black are swapped so every
    text-white/xx and bg-white/xx flips to ink on paper; photo panels (.on-photo) keep the dark look. */
 html.light {
-  --bg: #f6f5f2;
+  --bg: #fbfbfb;
   --panel: #ffffff;
-  --line: #e3e1dc;
-  --txt: #121216;
+  --line: #e6e6e8;
+  --txt: #111114;
   --mut: #5f5d68;
-  --a1: #f0301f;
-  --a2: #f5a300;
-  --cy: #00a991;
-  --color-white: #121216;
+  --a1: #ff4a1c;
+  --a2: #ff8a1f;
+  --cy: #12b886;
+  --color-white: #111114;
   --color-black: #ffffff;
-  --stage: #f3f2ef;
+  --stage: #fcfcfc;
   --stage2: #ffffff;
-  --card: rgba(255, 255, 255, 0.82);
-  --card-solid: rgba(255, 255, 255, 0.97);
-  --card-shadow: 0 24px 60px -24px rgba(30, 30, 45, 0.28), 0 2px 6px -2px rgba(30, 30, 45, 0.08);
+  --card: rgba(255, 255, 255, 0.94);
+  --card-solid: rgba(255, 255, 255, 0.98);
+  --card-shadow: 0 18px 44px -18px rgba(20, 20, 35, 0.22), 0 1px 3px rgba(20, 20, 35, 0.06);
   --spot: rgba(255, 255, 255, 1);
-  --vignette: rgba(120, 118, 128, 0.22);
-  --grid: rgba(18, 18, 22, 0.07);
-  --contact: rgba(10, 10, 20, 0.62);
-  --reflect: 0.22;
-  --ghost-word: #121216;
-  --ghost-word-a: 0.07;
-  --ghost-word-b: 0.012;
+  --vignette: rgba(0, 0, 0, 0.018);
+  --grid: transparent;
+  --contact: transparent;
+  --reflect: 0.32;
+  --reflect-blur: blur(2.5px);
+  --reflect-len: 38%;
+  --ghost-word: #1a1d24;
+  --ghost-word-a: 0.085;
+  --ghost-word-b: 0.05;
   --ghost-top: rgba(18, 18, 22, 0.06);
   --ghost-bot: rgba(18, 18, 22, 0.005);
   --shops-bg: linear-gradient(160deg, #ffffff 0%, #f6f5f2 55%, #efeee9 100%);
-  --cta-shadow: 0 14px 34px -12px rgba(240, 70, 30, 0.55);
+  --cta-shadow: 0 14px 36px -10px rgba(255, 90, 30, 0.6);
+  --on-accent: #ffffff;
   color-scheme: light;
 }
+html.light .light-hide { display: none !important; }
+html.light .ride-dot { color: var(--a1); }
+html.light .hero-card { border-color: rgba(17, 17, 20, 0.07); }
+html.light .quote-row { border-color: transparent; background: transparent; }
+html.light .quote-best { border-color: rgba(255, 138, 31, 0.75); background: rgba(255, 138, 31, 0.08); }
 html.light .on-photo {
   --bg: #0a0a0e; --panel: #14141b; --line: #25252f; --txt: #f4f2ee; --mut: #9a98a6;
   --color-white: #fff; --color-black: #000; --card-solid: rgba(18, 18, 24, 0.95);
@@ -205,3 +216,6 @@ html.light .form-shell::before {
   background: linear-gradient(160deg, rgba(18, 18, 22, 0.14), rgba(18, 18, 22, 0.05) 35%, rgba(18, 18, 22, 0.04) 65%, rgba(240, 48, 31, 0.35));
 }
 html.light .form-shell::after { box-shadow: 0 0 12px rgba(240, 48, 31, 0.45); }
+html.light header nav a { color: #111114; font-weight: 600; }
+html.light nav[aria-label="Switch vehicle"] { color: rgba(17, 17, 20, 0.85); }
+html.light nav[aria-label="Switch vehicle"] .uppercase { color: rgba(17, 17, 20, 0.85); }
