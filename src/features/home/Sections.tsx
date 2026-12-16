@@ -71,7 +71,7 @@ export function Stats() {
     <Stage label="KSTM Bay in numbers" floor={false} className="py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 px-0 lg:grid-cols-5">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.08} className="bg-[#08080b] p-6 sm:p-8">
+          <Reveal key={s.label} delay={i * 0.08} className="bg-[var(--stage2)] p-6 sm:p-8">
             <p className="disp text-5xl sm:text-6xl">
               <span className="grad-text">
                 <CountUp to={s.value} suffix={s.suffix} />
@@ -119,14 +119,14 @@ export function FeaturedBuild() {
             spec and get quotes for your own.
           </p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-[#0f0f14]/80 px-5 py-4 backdrop-blur">
+        <div className="rounded-2xl border border-white/10 bg-[var(--card)] px-5 py-4 backdrop-blur">
           <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">Parts shown</p>
           <p className="disp text-4xl">{inView ? <CountUp to={total} prefix="₹" /> : "₹0"}</p>
         </div>
       </Reveal>
 
       <Unveil className="mt-10">
-      <div ref={ref} className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-white/10">
+      <div ref={ref} className="on-photo relative aspect-[16/9] overflow-hidden rounded-3xl border border-white/10">
         <motion.div style={{ y }} className="absolute -inset-y-[8%] inset-x-0">
           <Img photo={PHOTOS.offroad} sizes="(min-width:1280px) 1280px, 100vw" className="h-full w-full object-cover" />
         </motion.div>
@@ -162,7 +162,7 @@ export function FeaturedBuild() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.25 }}
-                  className={`absolute w-44 sm:w-52 ${h.y > 50 ? "bottom-10" : "top-10"} rounded-xl border border-white/10 bg-[#121218]/95 p-3 text-left shadow-2xl backdrop-blur ${h.x > 60 ? "right-0" : "left-0"}`}
+                  className={`absolute w-44 sm:w-52 ${h.y > 50 ? "bottom-10" : "top-10"} rounded-xl border border-white/10 bg-[var(--card-solid)] p-3 text-left shadow-2xl backdrop-blur ${h.x > 60 ? "right-0" : "left-0"}`}
                 >
                   <span className="block font-mono text-[10px] uppercase tracking-widest text-a2">{h.brand}</span>
                   <span className="mt-1 block text-sm font-semibold">{h.label}</span>
@@ -238,7 +238,7 @@ export function BuildOfTheMonth() {
       </Reveal>
 
       <Unveil className="mt-10">
-      <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 sm:aspect-[16/8]">
+      <div className="on-photo group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 sm:aspect-[16/8]">
         <AnimatePresence mode="popLayout">
           <motion.div
             key={b.city}
@@ -304,11 +304,11 @@ export function Shops() {
     <Stage id="shops" word="SHOPS" label="For shops" className="pb-28 pt-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Unveil>
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,#16161c_0%,#0b0b0f_55%,#07070a_100%)] p-6 sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[var(--shops-bg)] p-6 sm:p-12 lg:p-16">
             {/* rim light along the bottom edge, like the hero's floor line */}
             <div aria-hidden className="pointer-events-none absolute inset-x-[8%] bottom-0 h-px bg-gradient-to-r from-transparent via-a1/70 to-transparent" />
             <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/2 h-48 w-[70%] -translate-x-1/2 rounded-[50%] bg-a1/10 blur-3xl" />
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(255,255,255,0.07),transparent_55%)]" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,var(--spot),transparent_55%)]" />
             <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr]">
               <Reveal>
                 <Eyebrow>For detailing &amp; mod shops</Eyebrow>
@@ -368,7 +368,7 @@ export function Contact() {
             {MARKET_CODES.map((c) => {
               const m = MARKETS[c];
               return (
-                <div key={c} className="rounded-2xl border border-white/10 bg-[#0f0f14]/80 p-4">
+                <div key={c} className="rounded-2xl border border-white/10 bg-[var(--card)] p-4">
                   <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-a1">{c}</p>
                   <p className="mt-1 font-bold">{m.label}</p>
                   <p className="mt-1 text-xs text-white/50">
@@ -498,10 +498,12 @@ export function FinalCta() {
 
         <div aria-hidden className="relative mx-auto mt-12 w-[min(92vw,760px)]">
           <motion.div style={{ x, opacity }} className="relative will-change-transform">
-            <div className="absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-black blur-xl" />
+            <div className="absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-[var(--contact)] blur-xl" />
             <div ref={box} className="relative" style={{ aspectRatio: `${car.img.w} / ${car.img.h}`, transform: `translateY(${((1 - g) * 100).toFixed(2)}%)` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={car.img.src} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} loading="lazy" />
+              <img src={car.img.src} alt="" className={`absolute inset-0 h-full w-full select-none ${car.img.light ? "dark-only" : ""}`} draggable={false} loading="lazy" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {car.img.light && <img src={car.img.light} alt="" className="light-only absolute inset-0 h-full w-full select-none" draggable={false} loading="lazy" />}
               <Wheels cat={car} roll={x} boxW={boxW} />
             </div>
           </motion.div>
@@ -509,7 +511,7 @@ export function FinalCta() {
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/jobs/new" className="rounded-xl bg-gradient-to-r from-a1 to-a2 px-7 py-4 font-semibold text-bg shadow-[0_12px_40px_-10px_rgba(255,80,40,.8)] transition hover:brightness-110">
+          <Link href="/jobs/new" className="rounded-xl bg-gradient-to-r from-a1 to-a2 px-7 py-4 font-semibold text-[#0a0a0e] shadow-[var(--cta-shadow)] transition hover:brightness-110">
             Post my ride →
           </Link>
           <a href="#contact" className="rounded-xl border border-white/20 bg-white/5 px-7 py-4 font-semibold backdrop-blur transition hover:bg-white/10">

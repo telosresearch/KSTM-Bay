@@ -42,7 +42,7 @@ export type Category = {
   label: string;
   noun: string;
   word: string;
-  img: { src: string; base?: string; w: number; h: number; ground: number; occ?: string };
+  img: { src: string; base?: string; /** cut-out with a solid mask for the light theme */ light?: string; w: number; h: number; ground: number; occ?: string };
   /** Width relative to the stage's vehicle width (a bike is shorter than a car). */
   scale: number;
   /** Tall vehicles (bike, truck) size against their own stage width so they fill the frame on phones too. */
@@ -62,7 +62,7 @@ export const CATEGORIES: Category[] = [
     label: "Cars",
     noun: "car",
     word: "CARS",
-    img: { src: "/hero/v5/car.webp", w: 1800, h: 528, ground: 0.9432 },
+    img: { src: "/hero/v5/car.webp", light: "/hero/v5/car-light.webp", w: 1800, h: 528, ground: 0.9432 },
     scale: 1,
     wheels: [
       { r: 6.6667, layers: [

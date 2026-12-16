@@ -99,18 +99,22 @@ function Vehicle({ cat, index, pos, vw, reduce, active, settled }: { cat: Catego
     <div className="absolute bottom-0 left-1/2 -translate-x-1/2" style={{ width: `calc(var(${cat.tall ? "--veh-tall" : "--veh"}) * ${cat.scale})` }} aria-hidden={!active}>
       <motion.div className="relative will-change-transform" style={{ x, scale, rotateY, opacity, filter, visibility, transformOrigin: "50% 100%" }}>
         {/* contact shadow */}
-        <div className="pointer-events-none absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-black blur-xl" />
+        <div className="pointer-events-none absolute inset-x-[6%] -bottom-[2%] h-[10%] rounded-[50%] bg-[var(--contact)] blur-xl" />
         <div ref={box} className="relative" style={{ aspectRatio: `${cat.img.w} / ${cat.img.h}`, transform: `translateY(${((1 - g) * 100).toFixed(2)}%)` }}>
           {/* floor reflection */}
-          <img
-            src={cat.img.src}
-            alt=""
-            aria-hidden
-            draggable={false}
-            className="pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[0.16] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)]"
-            style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
-          />
-          <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
+          {[cat.img.src, cat.img.light].map((s, k) => s && (
+            <img
+              key={s}
+              src={s}
+              alt=""
+              aria-hidden
+              draggable={false}
+              className={`pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[var(--reflect)] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)] ${cat.img.light ? (k ? "light-only" : "dark-only") : ""}`}
+              style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
+            />
+          ))}
+          <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className={`absolute inset-0 h-full w-full select-none ${cat.img.light ? "dark-only" : ""}`} draggable={false} fetchPriority={index === 0 ? "high" : "auto"} />
+          {cat.img.light && <img src={cat.img.light} alt="" aria-hidden className="light-only absolute inset-0 h-full w-full select-none" draggable={false} />}
           <Wheels cat={cat} roll={roll} boxW={boxW} />
           {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
           {/* light sweep across the body each time this vehicle comes to rest */}
@@ -141,8 +145,8 @@ function GhostWord({ cat, index, pos, reduce }: { cat: Category; index: number; 
     <motion.svg aria-hidden viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet" style={{ x, opacity }} className="absolute inset-0 h-full w-full overflow-visible">
       <defs>
         <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.075" />
-          <stop offset="0.85" stopColor="#fff" stopOpacity="0.01" />
+          <stop offset="0" style={{ stopColor: "var(--ghost-word)", stopOpacity: "var(--ghost-word-a)" }} />
+          <stop offset="0.85" style={{ stopColor: "var(--ghost-word)", stopOpacity: "var(--ghost-word-b)" }} />
         </linearGradient>
       </defs>
       <text
@@ -204,7 +208,7 @@ function QuoteCard({ cat }: { cat: Category }) {
   const best = visible.length ? Math.min(...visible.map((b) => b.price)) : null;
 
   return (
-    <div className="w-[290px] rounded-2xl border border-white/10 bg-[#0f0f14]/80 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl">
+    <div className="w-[290px] rounded-2xl border border-white/10 bg-[var(--card)] p-4 shadow-[var(--card-shadow)] backdrop-blur-xl">
       <div className="flex items-center justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Live quotes · {cat.job.city}</p>
         <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-cy">
@@ -272,12 +276,12 @@ function LaunchOverlay({ cat, x, y }: { cat: Category; x: number; y: number }) {
     <motion.div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050507]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--stage)]"
       initial={{ clipPath: `circle(0px at ${x}px ${y}px)` }}
       animate={{ clipPath: `circle(150vmax at ${x}px ${y}px)` }}
       transition={{ duration: 0.75, ease: EASE }}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--spot),transparent_60%)]" />
       <div className={cat.tall ? "w-[min(70vw,460px)]" : "w-[min(86vw,720px)]"}>
         <VehicleDrive cat={cat} from={1.1} duration={1.05} delay={0.2} />
       </div>
@@ -302,7 +306,7 @@ function LaunchOverlay({ cat, x, y }: { cat: Category; x: number; y: number }) {
 
 function FinishedCard({ cat }: { cat: Category }) {
   return (
-    <div className="w-[290px] rounded-2xl border border-white/10 bg-[#0f0f14]/80 p-4 backdrop-blur-xl">
+    <div className="w-[290px] rounded-2xl border border-white/10 bg-[var(--card)] p-4 backdrop-blur-xl">
       <div className="flex items-center justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Just finished</p>
         <span className="rounded-full border border-cy/30 bg-cy/10 px-2 py-0.5 text-[10px] font-semibold text-cy">Matched the render ✓</span>
@@ -380,18 +384,18 @@ export function CategoryHero() {
 
   return (
     <section ref={ref} id="top" aria-label="Choose your vehicle" className="relative" style={{ height: `${N * 100 + 40}svh` }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#050507] [--veh:94vw] [--veh-tall:80vw] sm:[--veh:80vw] sm:[--veh-tall:60vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(36vw,580px)]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[var(--stage)] [--veh:94vw] [--veh-tall:80vw] sm:[--veh:80vw] sm:[--veh-tall:60vw] lg:[--veh:min(55vw,900px)] lg:[--veh-tall:min(36vw,580px)]">
         {/* Light and floor */}
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-[-20%] h-[90%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.09),transparent_60%)]" />
+          <div className="absolute left-1/2 top-[-20%] h-[90%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,var(--spot),transparent_60%)]" />
           <div className="absolute inset-x-0 bottom-[20%] h-[21%] [perspective:600px] lg:bottom-0 lg:h-[21%]">
             <motion.div
-              className="absolute inset-[-40%_-50%_0_-50%] origin-bottom [transform:rotateX(62deg)] opacity-60 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:120px_120px] [mask-image:radial-gradient(ellipse_at_50%_0%,black_10%,transparent_70%)]"
+              className="absolute inset-[-40%_-50%_0_-50%] origin-bottom [transform:rotateX(62deg)] opacity-60 [background-image:linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] [background-size:120px_120px] [mask-image:radial-gradient(ellipse_at_50%_0%,black_10%,transparent_70%)]"
               style={{ backgroundPositionX: floorX }}
             />
           </div>
           <div className="absolute inset-x-0 bottom-[41%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent lg:bottom-[21%]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.85)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--vignette)_100%)]" />
         </div>
 
         {/* Ghost word: one shared box, centred on the stage */}
@@ -564,7 +568,7 @@ export function CategoryHero() {
                     <Link
                       href={`/jobs/new?vehicle=${cat.key}`}
                       onClick={(e) => onPost(e, cat)}
-                      className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-a1 to-a2 px-6 py-3 text-sm font-semibold text-bg shadow-[0_12px_40px_-10px_rgba(255,80,40,.8)] sm:text-base"
+                      className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-a1 to-a2 px-6 py-3 text-sm font-semibold text-[#0a0a0e] shadow-[var(--cta-shadow)] sm:text-base"
                     >
                       <span className="relative z-10">Post my {cat.noun}, it&apos;s free</span>
                       <span className="relative z-10 transition group-hover:translate-x-1">→</span>

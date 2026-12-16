@@ -20,7 +20,7 @@ export default function Home() {
         <Contact />
       </main>
 
-      <footer className="border-t border-white/10 bg-[#050507]">
+      <footer className="border-t border-white/10 bg-[var(--stage)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 text-sm text-mut sm:px-6">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <Logo size={28} />

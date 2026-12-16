@@ -79,7 +79,8 @@ export function VehicleDrive({
             className="pointer-events-none absolute inset-x-0 h-full w-full select-none opacity-[0.14] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,black,transparent_35%)]"
             style={{ top: `${((2 * g - 1) * 100).toFixed(2)}%` }}
           />
-          <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className="absolute inset-0 h-full w-full select-none" draggable={false} />
+          <img src={cat.img.base ?? cat.img.src} alt={`${cat.label}: side view`} className={`absolute inset-0 h-full w-full select-none ${cat.img.light ? "dark-only" : ""}`} draggable={false} />
+          {cat.img.light && <img src={cat.img.light} alt="" className="light-only absolute inset-0 h-full w-full select-none" draggable={false} />}
           <Wheels cat={cat} roll={x} boxW={boxW} />
           {cat.img.occ && <img src={cat.img.occ} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />}
           {children}

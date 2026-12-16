@@ -14,7 +14,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Theme: ?theme=light|dark sets it, then it is remembered. Runs before paint so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var q=new URLSearchParams(location.search).get("theme");if(q)localStorage.setItem("kstm-theme",q);if((q||localStorage.getItem("kstm-theme"))==="light")document.documentElement.classList.add("light")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${jetbrains.variable} ${outfit.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
