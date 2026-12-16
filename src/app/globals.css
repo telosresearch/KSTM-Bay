@@ -830,3 +830,77 @@ html.theme-charcoal {
   --horizon: rgba(255,255,255,0.22); --refl-a: 0.26; --car-filter: none; --amb: rgba(20,22,25,0.16); --amb-top: rgba(255,255,255,0.06); --contact: transparent;
 }
 html.theme-charcoal .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+
+/* Charcoal / gunmetal range (Dec 16) */
+html.theme-graphite {
+  --bg: #3f4246; --stage: #3f4246; --txt: #f6f4f1; --mut: rgba(255,255,255,0.70); --line: rgba(255,255,255,0.12);
+  --a1: #ff5a2a; --a2: #ffb347; --cy: #9ff0d0;
+  --spot: rgba(130,136,142,0.50); --vignette: rgba(8,9,11,0.52);
+  --card: rgba(48,51,55,0.68); --card-line: rgba(255,255,255,0.14);
+  --card-shadow: 0 24px 56px -20px rgba(0,0,0,0.6);
+  --best-line: #ffb347; --best-bg: rgba(255,255,255,0.06); --best-ink: #ffb347;
+  --ghost-word: #ffffff; --ghost-word-a: 0.12; --ghost-word-b: 0.036;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.55); --on-accent: #1a0d06;
+  --horizon: rgba(255,255,255,0.18); --refl-a: 0.24; --car-filter: none; --amb: rgba(15,17,20,0.16); --amb-top: rgba(255,255,255,0.05); --contact: transparent;
+}
+html.theme-graphite .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-carbon {
+  --bg: #2f3134; --stage: #2f3134; --txt: #f6f4f1; --mut: rgba(255,255,255,0.70); --line: rgba(255,255,255,0.12);
+  --a1: #ff5a2a; --a2: #ff9a3c; --cy: #9ff0d0;
+  --spot: rgba(120,126,132,0.45); --vignette: rgba(5,6,8,0.55);
+  --card: rgba(40,42,45,0.70); --card-line: rgba(255,255,255,0.14);
+  --card-shadow: 0 24px 56px -20px rgba(0,0,0,0.6);
+  --best-line: #ff9a3c; --best-bg: rgba(255,255,255,0.06); --best-ink: #ff9a3c;
+  --ghost-word: #ffffff; --ghost-word-a: 0.11; --ghost-word-b: 0.033;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.55); --on-accent: #1a0d06;
+  --horizon: rgba(255,255,255,0.18); --refl-a: 0.24; --car-filter: none; --amb: rgba(10,11,13,0.18); --amb-top: rgba(255,255,255,0.05); --contact: transparent;
+}
+html.theme-carbon .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-gunmetalblue {
+  --bg: #5a636c; --stage: #5a636c; --txt: #f6f4f1; --mut: rgba(255,255,255,0.70); --line: rgba(255,255,255,0.12);
+  --a1: #ff5a2a; --a2: #ffb347; --cy: #9ff0d0;
+  --spot: rgba(150,165,180,0.55); --vignette: rgba(10,15,22,0.46);
+  --card: rgba(55,63,72,0.64); --card-line: rgba(255,255,255,0.14);
+  --card-shadow: 0 24px 56px -20px rgba(0,0,0,0.6);
+  --best-line: #ffb347; --best-bg: rgba(255,255,255,0.06); --best-ink: #ffb347;
+  --ghost-word: #ffffff; --ghost-word-a: 0.15; --ghost-word-b: 0.045;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.55); --on-accent: #1a0d06;
+  --horizon: rgba(255,255,255,0.18); --refl-a: 0.24; --car-filter: none; --amb: rgba(22,30,40,0.15); --amb-top: rgba(255,255,255,0.05); --contact: transparent;
+}
+html.theme-gunmetalblue .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-gunmetalwarm {
+  --bg: #6b6763; --stage: #6b6763; --txt: #f6f4f1; --mut: rgba(255,255,255,0.70); --line: rgba(255,255,255,0.12);
+  --a1: #ff5a2a; --a2: #ffc06a; --cy: #9ff0d0;
+  --spot: rgba(170,164,156,0.55); --vignette: rgba(18,15,12,0.45);
+  --card: rgba(66,62,58,0.62); --card-line: rgba(255,255,255,0.14);
+  --card-shadow: 0 24px 56px -20px rgba(0,0,0,0.6);
+  --best-line: #ffc06a; --best-bg: rgba(255,255,255,0.06); --best-ink: #ffc06a;
+  --ghost-word: #ffffff; --ghost-word-a: 0.16; --ghost-word-b: 0.048;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.55); --on-accent: #1a0d06;
+  --horizon: rgba(255,255,255,0.18); --refl-a: 0.24; --car-filter: none; --amb: rgba(35,30,25,0.14); --amb-top: rgba(255,255,255,0.05); --contact: transparent;
+}
+html.theme-gunmetalwarm .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-smoke {
+  --bg: #575b60; --stage: #575b60; --txt: #f6f4f1; --mut: rgba(255,255,255,0.70); --line: rgba(255,255,255,0.12);
+  --a1: #ff5a2a; --a2: #ff8a4a; --cy: #9ff0d0;
+  --spot: rgba(160,165,170,0.55); --vignette: rgba(12,13,16,0.45);
+  --card: rgba(60,64,69,0.62); --card-line: rgba(255,255,255,0.14);
+  --card-shadow: 0 24px 56px -20px rgba(0,0,0,0.6);
+  --best-line: #ff8a4a; --best-bg: rgba(255,255,255,0.06); --best-ink: #ff8a4a;
+  --ghost-word: #ffffff; --ghost-word-a: 0.15; --ghost-word-b: 0.045;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.55); --on-accent: #1a0d06;
+  --horizon: rgba(255,255,255,0.18); --refl-a: 0.24; --car-filter: none; --amb: rgba(28,30,34,0.14); --amb-top: rgba(255,255,255,0.05); --contact: transparent;
+}
+html.theme-smoke .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
+html.theme-onyx {
+  --bg: #26282b; --stage: #26282b; --txt: #f6f4f1; --mut: rgba(255,255,255,0.70); --line: rgba(255,255,255,0.12);
+  --a1: #ff5a2a; --a2: #d9b46a; --cy: #9ff0d0;
+  --spot: rgba(110,116,122,0.42); --vignette: rgba(3,4,5,0.58);
+  --card: rgba(36,38,41,0.72); --card-line: rgba(255,255,255,0.14);
+  --card-shadow: 0 24px 56px -20px rgba(0,0,0,0.6);
+  --best-line: #d9b46a; --best-bg: rgba(255,255,255,0.06); --best-ink: #d9b46a;
+  --ghost-word: #ffffff; --ghost-word-a: 0.1; --ghost-word-b: 0.030;
+  --cta-shadow: 0 14px 36px -12px rgba(255,90,30,0.55); --on-accent: #1a0d06;
+  --horizon: rgba(255,255,255,0.18); --refl-a: 0.24; --car-filter: none; --amb: rgba(6,7,8,0.20); --amb-top: rgba(255,255,255,0.05); --contact: transparent;
+}
+html.theme-onyx .car-ambient { display: block; background: linear-gradient(to bottom, var(--amb-top) 8%, transparent 30%, var(--amb) 62%, var(--amb) 70%); }
